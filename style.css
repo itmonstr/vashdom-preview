@@ -33,38 +33,53 @@ h1:focus,h2:focus{outline:none}.service>div{min-width:0}.hero{background-color:#
 }
 .offer h1 span { display: inline; white-space: normal; }
 .offer .row { flex-wrap: wrap; }
-.room-gallery {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 46px);
+.project-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
-.room-list {
-  display: grid;
-  align-content: start;
-  gap: 14px;
+.project-picker button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
 }
-.room-list .card {
+.project-picker button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+.portfolio-heading { margin-bottom: 16px; }
+.portfolio-heading p { max-width: none; }
+.portfolio-figure { margin: 0; }
+.portfolio-frame {
+  position: relative;
+  height: clamp(340px, 44vw, 580px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e6e3dc;
+  touch-action: pan-y;
+}
+.portfolio-frame img { object-position: center 54%; }
+.portfolio-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
   display: grid;
-  grid-template-columns: clamp(78px, 9.5vw, 142px) minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  padding: 10px;
-  border-radius: 20px;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   background: white;
+  color: var(--ink);
+  font: 24px Arial, sans-serif;
+  box-shadow: 0 2px 12px #15131030;
 }
-.room-list .cover {
-  aspect-ratio: 1.1;
-  margin: 0;
-  border-radius: 13px;
-}
-.room-list h3 { font-size: clamp(18px, 1.65vw, 25px); }
-.room-list .card p { font-size: clamp(13px, 1.1vw, 16px); }
-.room-list .card i {
-  width: 34px;
-  height: 34px;
-  background: var(--paper);
-  font-size: 19px;
-}
+#portfolio-prev { left: 16px; }
+#portfolio-next { right: 16px; }
+.portfolio-caption { min-height: 52px; margin-top: 6px; flex-wrap: wrap; }
+.portfolio-status { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; font-weight: 700; }
+#portfolio-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#portfolio-details { font-size: 15px; }
 .report-media { position: relative; min-width: 0; display: grid; }
 .report-media .report-img { min-height: 0; }
 .report-switch {
@@ -137,11 +152,12 @@ article { max-width: 1640px; padding-bottom: 90px; }
 }
 
 @media (max-width: 760px) {
-  .room-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .room-list { gap: 10px; }
-  .room-list .card { grid-template-columns: clamp(64px, 22vw, 115px) minmax(0, 1fr); gap: 12px; }
-  .room-list .between { gap: 6px; }
-  .room-list .card i { width: 30px; height: 30px; }
+  .project-picker { gap: 6px; }
+  .project-picker button { padding-inline: 12px; font-size: 14px; }
+  .portfolio-frame { height: clamp(265px, 78vw, 440px); border-radius: 19px; }
+  .portfolio-arrow { width: 44px; height: 44px; }
+  #portfolio-prev { left: 9px; }
+  #portfolio-next { right: 9px; }
   .hero { min-height: max(620px, 88svh); gap: 34px; }
   .offer h1 { font-size: clamp(35px, 9.2vw, 54px); max-width: 12em; }
   .offer h1 span { display: inline; }

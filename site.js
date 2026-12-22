@@ -112,6 +112,92 @@ viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
 
+const portfolioProjects = [
+  {
+    summary: 'Комплексная отделка и комплектация за 7 месяцев.',
+    photos: [
+      {file: 'living-room.jpg', label: 'Гостиная', details: '#project-1'},
+      {file: 'sea-apartment-kitchen.jpg', label: 'Кухня'},
+      {file: 'bedroom.jpg', label: 'Спальня с фреской', details: '#project-2'},
+      {file: 'bathroom.jpg', label: 'Ванная комната', details: '#project-3'},
+      {file: 'kids-room.jpg', label: 'Детская', details: '#project-4'}
+    ]
+  },
+  {
+    summary: 'Фотографии для примера оформления портфолио.',
+    photos: [
+      {file: 'portfolio-sample-2-kitchen.jpg', label: 'Кухня'},
+      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная комната'},
+      {file: 'portfolio-sample-2-stairs.jpg', label: 'Лестница'}
+    ]
+  },
+  {
+    summary: 'Фотографии для примера оформления портфолио.',
+    photos: [
+      {file: 'portfolio-sample-3-living-room.jpg', label: 'Гостиная'},
+      {file: 'portfolio-sample-3-hallway.jpg', label: 'Прихожая'},
+      {file: 'portfolio-sample-3-bathroom.jpg', label: 'Ванная комната'}
+    ]
+  }
+];
+const projectPicker = $('.project-picker');
+const projectButtons = Array.from(projectPicker.querySelectorAll('button'));
+const portfolioFrame = $('.portfolio-frame');
+const portfolioImage = $('#portfolio-image');
+const portfolioCaption = $('#portfolio-caption');
+const portfolioCount = $('#portfolio-count');
+const portfolioDetails = $('#portfolio-details');
+let portfolioProject = 0;
+let portfolioPhoto = 0;
+let portfolioTouch;
+
+function showPortfolioPhoto(offset = 0) {
+  const {photos} = portfolioProjects[portfolioProject];
+  portfolioPhoto = (portfolioPhoto + offset + photos.length) % photos.length;
+  const {file, label, details} = photos[portfolioPhoto];
+  portfolioImage.src = 'assets/' + file;
+  portfolioImage.alt = label;
+  portfolioCaption.textContent = label;
+  portfolioCount.textContent = (portfolioPhoto + 1) + ' / ' + photos.length;
+  portfolioDetails.hidden = !details;
+  if (details) portfolioDetails.href = details;
+}
+
+for (const [index, button] of projectButtons.entries()) {
+  button.addEventListener('click', () => {
+    if (index === portfolioProject) return;
+    projectButtons[portfolioProject].setAttribute('aria-pressed', 'false');
+    portfolioProject = index;
+    portfolioPhoto = 0;
+    button.setAttribute('aria-pressed', 'true');
+    $('#portfolio-title').textContent = button.textContent;
+    $('#portfolio-summary').textContent = portfolioProjects[index].summary;
+    showPortfolioPhoto();
+  });
+}
+const portfolioPrev = $('#portfolio-prev');
+const portfolioNext = $('#portfolio-next');
+portfolioPrev.addEventListener('click', () => showPortfolioPhoto(-1));
+portfolioNext.addEventListener('click', () => showPortfolioPhoto(1));
+portfolioFrame.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPortfolioPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+portfolioFrame.addEventListener('touchstart', event => {
+  portfolioTouch = event.target === portfolioImage ? event.touches[0] : undefined;
+}, {passive: true});
+portfolioFrame.addEventListener('touchend', event => {
+  if (!portfolioTouch) return;
+  const dx = event.changedTouches[0].clientX - portfolioTouch.clientX;
+  const dy = event.changedTouches[0].clientY - portfolioTouch.clientY;
+  portfolioTouch = undefined;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) showPortfolioPhoto(dx > 0 ? -1 : 1);
+}, {passive: true});
+portfolioFrame.addEventListener('touchcancel', () => { portfolioTouch = undefined; });
+projectPicker.hidden = portfolioPrev.hidden = portfolioNext.hidden = portfolioCount.hidden = false;
+
 function showPhoto(change = 0) {
   imageIndex = (imageIndex + change + galleryItems.length) % galleryItems.length;
   const button = galleryItems[imageIndex];
