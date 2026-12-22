@@ -7,6 +7,9 @@ const nav = $('#nav');
 const menu = $('#menu');
 const contact = $('#contact');
 const floatingContact = $('#contact-float');
+const floatingContactBtn = $('#contact-float-btn');
+const contactMenu = $('#contact-menu');
+const copyStatus = $('#copy-status');
 const headerContact = $('.bar .tiny');
 const projects = all('main > section, article');
 const viewer = $('#viewer');
@@ -33,8 +36,15 @@ function toggleMenu(open) {
 
 menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
 mobileNav.addEventListener('change', () => toggleMenu(false));
+function toggleContactMenu(open) {
+  contactMenu.hidden = !open;
+  floatingContactBtn.setAttribute('aria-expanded', String(open));
+}
+
+floatingContactBtn.addEventListener('click', () => toggleContactMenu(contactMenu.hidden));
 document.addEventListener('pointerdown', event => {
   if (!event.target.closest('.bar')) toggleMenu(false);
+  if (!event.target.closest('#contact-float')) toggleContactMenu(false);
 });
 
 function onScreen(element) {
@@ -44,7 +54,38 @@ function onScreen(element) {
 
 function updateFloatingContact() {
   const hidden = onScreen(headerContact) || onScreen(contact);
-  if (floatingContact.hidden !== hidden) floatingContact.hidden = hidden;
+  if (floatingContact.hidden !== hidden) {
+    floatingContact.hidden = hidden;
+    if (hidden) toggleContactMenu(false);
+  }
+}
+
+let copyTimer;
+function copyPhone(button) {
+  const phone = button.dataset.copyPhone || '+79785710162';
+  const showDone = () => {
+    const labelEl = button.querySelector('span');
+    if (button.closest('#contact-menu') && labelEl) {
+      const original = labelEl.dataset.original || labelEl.textContent;
+      labelEl.dataset.original = original;
+      labelEl.textContent = 'Номер скопирован для MAX';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { labelEl.textContent = original; }, 2200);
+    } else if (copyStatus) {
+      copyStatus.textContent = 'Номер для MAX скопирован: +7 (978) 571-01-62';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3200);
+    }
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(phone).then(showDone, showDone);
+  } else {
+    showDone();
+  }
+}
+
+for (const btn of all('[data-copy-phone]')) {
+  btn.addEventListener('click', () => copyPhone(btn));
 }
 
 const visibility = new IntersectionObserver(updateFloatingContact);
@@ -62,6 +103,7 @@ function route(focus = true, smooth = false) {
   }
   document.title = isProject ? target.querySelector('h1').textContent + ' · Ваш дом 2.0' : baseTitle;
   toggleMenu(false);
+  toggleContactMenu(false);
   estimate = target === contact ? history.state?.estimate || '' : '';
   updateFile();
 
@@ -288,6 +330,9 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && viewer.open) {
     event.preventDefault();
     viewer.close();
+  } else if (event.key === 'Escape' && !contactMenu.hidden) {
+    toggleContactMenu(false);
+    floatingContactBtn.focus();
   } else if (event.key === 'Escape' && nav.classList.contains('open')) {
     toggleMenu(false);
     menu.focus();
