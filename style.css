@@ -33,6 +33,38 @@ h1:focus,h2:focus{outline:none}.service>div{min-width:0}.hero{background-color:#
 }
 .offer h1 span { display: inline; white-space: normal; }
 .offer .row { flex-wrap: wrap; }
+.room-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 46px);
+}
+.room-list {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.room-list .card {
+  display: grid;
+  grid-template-columns: clamp(78px, 9.5vw, 142px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 20px;
+  background: white;
+}
+.room-list .cover {
+  aspect-ratio: 1.1;
+  margin: 0;
+  border-radius: 13px;
+}
+.room-list h3 { font-size: clamp(18px, 1.65vw, 25px); }
+.room-list .card p { font-size: clamp(13px, 1.1vw, 16px); }
+.room-list .card i {
+  width: 34px;
+  height: 34px;
+  background: var(--paper);
+  font-size: 19px;
+}
 .report-media { position: relative; min-width: 0; display: grid; }
 .report-media .report-img { min-height: 0; }
 .report-switch {
@@ -105,6 +137,11 @@ article { max-width: 1640px; padding-bottom: 90px; }
 }
 
 @media (max-width: 760px) {
+  .room-gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .room-list { gap: 10px; }
+  .room-list .card { grid-template-columns: clamp(64px, 22vw, 115px) minmax(0, 1fr); gap: 12px; }
+  .room-list .between { gap: 6px; }
+  .room-list .card i { width: 30px; height: 30px; }
   .hero { min-height: max(620px, 88svh); gap: 34px; }
   .offer h1 { font-size: clamp(35px, 9.2vw, 54px); max-width: 12em; }
   .offer h1 span { display: inline; }
