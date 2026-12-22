@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1"><meta name="robots" content="noindex"><title>Ваш дом 2.0 · Ремонт квартир и домов под ключ</title>
 <link rel="preload" href="assets/hero-interior.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=18">
-<script src="site.js?v=10" defer></script></head>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="site.js?v=11" defer></script></head>
 <body><main id="home"><header class="hero">
 <div class="between bar"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a>
 <nav aria-label="Разделы сайта" id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
@@ -41,10 +41,6 @@
         </figcaption>
       </figure>
       <figure class="portfolio-tile portfolio-tile-tall">
-        <div class="tile-stage-switch" id="portfolio-stage-switch" role="group" aria-label="Этап ремонта ванной">
-          <button type="button" data-stage="done" aria-pressed="true">Готово</button>
-          <button type="button" data-stage="progress" aria-pressed="false">В процессе</button>
-        </div>
         <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная в серых тонах">
           <img loading="lazy" decoding="async" src="assets/bathroom.jpg" alt="Ванная в серых тонах" draggable="false">
         </button>
@@ -132,20 +128,51 @@
     </div>
   </div>
 </section>
-<section id="remote"><div class="between intro"><div><h2>Как проходит ремонт на расстоянии</h2></div><p>До начала работ вы утверждаете смету и материалы. Мы заказываем их, встречаем доставку и проверяем комплектность. Изменения в расходах согласуем с вами заранее.</p></div><div class="grid">
-<div class="report-media">
-  <div class="report-switch" role="group" aria-label="Этап ремонта на фото" hidden>
-    <button type="button" aria-pressed="true" aria-controls="bathroom-progress">В процессе</button>
-    <button type="button" aria-pressed="false" aria-controls="bathroom-finished">Готово</button>
+<section id="remote">
+  <div class="remote-grid">
+    <div class="remote-info">
+      <h2>Как проходит ремонт на расстоянии</h2>
+      <p>Вы согласуете ключевые решения. Мы ведём работы и присылаем отчёты.</p>
+      <ul class="remote-list">
+        <li>Закупаем, встречаем и проверяем материалы</li>
+        <li>Еженедельные фото и видео в чате или «101»</li>
+        <li>Никаких допработ и трат без вашего согласия</li>
+      </ul>
+    </div>
+    <div class="report-card">
+      <div class="report-card-head">
+        <small>ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ · ПРИМЕР</small>
+        <h3>Отделка ванной</h3>
+      </div>
+      <div class="report-switch" role="group" aria-label="Этап ремонта на фото" hidden>
+        <button type="button" data-stage="progress" aria-pressed="true" aria-controls="bathroom-progress">В процессе</button>
+        <button type="button" data-stage="done" aria-pressed="false" aria-controls="bathroom-finished">Готово</button>
+      </div>
+      <div class="report-stage-media">
+        <button type="button" id="bathroom-progress" class="report-stage-img photo" data-photo aria-label="Увеличить фото: Ванная комната в процессе ремонта">
+          <img loading="lazy" decoding="async" src="assets/bathroom-progress.jpg" alt="Ванная комната в процессе ремонта" draggable="false">
+        </button>
+        <button type="button" id="bathroom-finished" class="report-stage-img photo" data-photo aria-label="Увеличить фото: Ванная комната после ремонта" hidden>
+          <img loading="lazy" decoding="async" src="assets/bathroom-finish.jpg" alt="Ванная комната после ремонта" draggable="false">
+        </button>
+      </div>
+      <dl class="report-rows" id="report-rows" aria-live="polite" aria-atomic="true">
+        <div>
+          <dt id="report-label-1">Сделали</dt>
+          <dd id="report-value-1">Уложили керамогранит и облицевали стены</dd>
+        </div>
+        <div>
+          <dt id="report-label-2">Дальше</dt>
+          <dd id="report-value-2">Затрём швы и установим сантехнику</dd>
+        </div>
+        <div class="report-highlight" id="report-highlight">
+          <dt id="report-label-3">Нужно ваше решение</dt>
+          <dd id="report-value-3">Выберите оттенок затирки по двум образцам</dd>
+        </div>
+      </dl>
+    </div>
   </div>
-  <button type="button" id="bathroom-progress" class="report-img photo" data-photo="9" aria-label="Увеличить фото ванной в процессе ремонта">
-    <img loading="lazy" decoding="async" src="assets/bathroom-progress.jpg" alt="Ванная комната в процессе ремонта" draggable="false">
-  </button>
-  <button type="button" id="bathroom-finished" class="report-img photo" data-photo="6" aria-label="Увеличить фото ванной после ремонта" hidden>
-    <img loading="lazy" decoding="async" src="assets/bathroom-finish.jpg" alt="Ванная комната после ремонта" draggable="false">
-  </button>
-</div>
-<div class="report"><small>ПРИМЕР ОТЧЁТА</small><h3>Отделка ванной</h3><div><span>Что сделали</span><p>Уложили керамогранит на полу и облицевали стены вокруг ванны.</p></div><div><span>Что дальше</span><p>Затрём швы и смонтируем чистовую сантехнику.</p></div><div><span>Нужно ваше решение</span><p>Выберите оттенок затирки. Покажем два образца при освещении ванной.</p></div></div></div></section>
+</section>
 <section id="team" class="grid"><div><h2>Кто отвечает за ремонт</h2><p>В общем чате в удобном мессенджере или в приложении «101» будут все участники проекта. Там обсуждаем вопросы, согласуем решения и еженедельно присылаем фото- и видеоотчёты с объекта.</p>
 <div class="team-chips"><span>Общий чат · TG / WhatsApp / MAX</span><span>Приложение «101»</span><span>Еженедельные фото- и видеоотчёты</span></div></div>
 <div class="roles"><div><h3>Руководитель проекта</h3><p>Организует работу мастеров, контролирует качество отделки, принимает материалы и держит вас в курсе по графику.</p></div><div><h3>Дизайнер</h3><p>Предлагает планировку и подбирает материалы с учётом вашего бюджета и пожеланий.</p></div><div><h3>Специалист по комплектации</h3><p>Подбирает мебель, свет и текстиль параллельно с отделкой, контролирует заказы, доставку и сборку.</p></div></div></section>

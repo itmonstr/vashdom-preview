@@ -161,13 +161,7 @@ const portfolioProjects = [
     summary: '86 м² площадь · 7 месяцев срок · Дистанционный контроль',
     photos: [
       {file: 'living-room.jpg', label: 'Гостиная с видом на море', details: '#project-1'},
-      {
-        file: 'bathroom.jpg',
-        progressFile: 'bathroom-progress.jpg',
-        progressLabel: 'Ванная в процессе ремонта',
-        label: 'Ванная в серых тонах',
-        details: '#project-3'
-      },
+      {file: 'bathroom.jpg', label: 'Ванная в серых тонах', details: '#project-3'},
       {file: 'bedroom.jpg', label: 'Спальня с фреской', details: '#project-2'},
       {file: 'kids-room.jpg', label: 'Детская со встроенной мебелью', details: '#project-4'}
     ]
@@ -201,26 +195,10 @@ const portfolioPrev = $('#portfolio-prev');
 const portfolioNext = $('#portfolio-next');
 const portfolioCount = $('#portfolio-count');
 const portfolioTag = $('#portfolio-tag');
-const portfolioStageSwitch = $('#portfolio-stage-switch');
-const portfolioStageButtons = Array.from(portfolioStageSwitch.querySelectorAll('button'));
 let portfolioProject = 0;
 
 function formatCounter(index, total) {
   return String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-}
-
-function setPortfolioTileStage(stage) {
-  const tile = portfolioTiles[1];
-  const photo = portfolioProjects[portfolioProject].photos[1];
-  const isProgress = stage === 'progress' && Boolean(photo.progressFile);
-  const image = tile.querySelector('img');
-  const label = isProgress ? (photo.progressLabel || photo.label) : photo.label;
-  image.src = 'assets/' + (isProgress ? photo.progressFile : photo.file);
-  image.alt = label;
-  tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + label);
-  for (const btn of portfolioStageButtons) {
-    btn.setAttribute('aria-pressed', String(btn.dataset.stage === (isProgress ? 'progress' : 'done')));
-  }
 }
 
 function showPortfolioProject(offset) {
@@ -242,14 +220,8 @@ function showPortfolioProject(offset) {
     link.hidden = !details;
     if (details) link.href = details;
   }
-  const hasStages = Boolean(photos[1].progressFile);
-  portfolioStageSwitch.hidden = !hasStages;
-  if (hasStages) setPortfolioTileStage('done');
 }
 
-for (const btn of portfolioStageButtons) {
-  btn.addEventListener('click', () => setPortfolioTileStage(btn.dataset.stage));
-}
 portfolioPrev.addEventListener('click', () => showPortfolioProject(-1));
 portfolioNext.addEventListener('click', () => showPortfolioProject(1));
 portfolioControls.addEventListener('keydown', event => {
@@ -293,15 +265,43 @@ function showPhoto(change = 0) {
 }
 
 const reportSwitch = $('.report-switch');
+const reportContent = {
+  progress: {
+    rows: [
+      ['Сделали', 'Уложили керамогранит и облицевали стены'],
+      ['Дальше', 'Затрём швы и установим сантехнику'],
+      ['Нужно ваше решение', 'Выберите оттенок затирки по двум образцам']
+    ],
+    done: false
+  },
+  done: {
+    rows: [
+      ['Сделали', 'Затёрли швы и установили чистовую сантехнику'],
+      ['Проверили', 'Свет, примыкания, герметизацию и работу сантехники'],
+      ['Итог этапа', 'Ванная готова по проекту и принята дистанционно']
+    ],
+    done: true
+  }
+};
 const reportStages = Array.from(reportSwitch.querySelectorAll('button'), control => ({
   control,
+  stage: control.dataset.stage,
   photo: document.getElementById(control.getAttribute('aria-controls'))
 }));
-for (const stage of reportStages) {
-  stage.control.addEventListener('click', () => {
+const reportHighlight = $('#report-highlight');
+for (const item of reportStages) {
+  item.control.addEventListener('click', () => {
     for (const {control, photo} of reportStages) {
-      control.setAttribute('aria-pressed', String(control === stage.control));
-      photo.hidden = photo !== stage.photo;
+      control.setAttribute('aria-pressed', String(control === item.control));
+      photo.hidden = photo !== item.photo;
+    }
+    const data = reportContent[item.stage];
+    if (data) {
+      data.rows.forEach(([label, value], i) => {
+        $('#report-label-' + (i + 1)).textContent = label;
+        $('#report-value-' + (i + 1)).textContent = value;
+      });
+      reportHighlight.classList.toggle('is-done', data.done);
     }
   });
 }
