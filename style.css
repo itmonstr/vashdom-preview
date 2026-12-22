@@ -33,6 +33,29 @@ h1:focus,h2:focus{outline:none}.service>div{min-width:0}.hero{background-color:#
 }
 .offer h1 span { display: inline; white-space: normal; }
 .offer .row { flex-wrap: wrap; }
+.report-media { position: relative; min-width: 0; display: grid; }
+.report-media .report-img { min-height: 0; }
+.report-switch {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 30px;
+  background: #1d1d1b;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+.report-switch button {
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 24px;
+}
+.report-switch button[aria-pressed="true"] { background: white; color: var(--ink); }
+.report-media .report-img::after { opacity: 1; transform: none; top: 18px; right: 12px; }
 .hero { border-radius: var(--round); }
 #projects .intro p { display: block; }
 .service { align-items: flex-start; }

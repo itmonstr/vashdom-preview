@@ -139,6 +139,21 @@ function showPhoto(change = 0) {
   $('#next').hidden = $('#prev').hidden = galleryItems.length === 1;
 }
 
+const reportSwitch = $('.report-switch');
+const reportStages = Array.from(reportSwitch.querySelectorAll('button'), control => ({
+  control,
+  photo: document.getElementById(control.getAttribute('aria-controls'))
+}));
+for (const stage of reportStages) {
+  stage.control.addEventListener('click', () => {
+    for (const {control, photo} of reportStages) {
+      control.setAttribute('aria-pressed', String(control === stage.control));
+      photo.hidden = photo !== stage.photo;
+    }
+  });
+}
+reportSwitch.hidden = false;
+
 for (const button of all('[data-photo]')) {
   button.addEventListener('click', () => {
     galleryItems = Array.from(button.closest('article, section').querySelectorAll('[data-photo]'));
