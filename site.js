@@ -115,29 +115,38 @@ viewer.addEventListener('click', event => {
 const portfolioProjects = [
   {
     title: 'Квартира у моря',
-    summary: 'Комплексная отделка и комплектация за 7 месяцев.',
+    tag: 'Под ключ',
+    summary: '86 м² площадь · 7 месяцев срок · Дистанционный контроль',
     photos: [
       {file: 'living-room.jpg', label: 'Гостиная с видом на море', details: '#project-1'},
+      {
+        file: 'bathroom.jpg',
+        progressFile: 'bathroom-progress.jpg',
+        progressLabel: 'Ванная в процессе ремонта',
+        label: 'Ванная в серых тонах',
+        details: '#project-3'
+      },
       {file: 'bedroom.jpg', label: 'Спальня с фреской', details: '#project-2'},
-      {file: 'bathroom.jpg', label: 'Ванная в серых тонах', details: '#project-3'},
       {file: 'kids-room.jpg', label: 'Детская со встроенной мебелью', details: '#project-4'}
     ]
   },
   {
-    title: 'Пример объекта 2',
-    summary: 'Фотографии для примера оформления портфолио.',
+    title: 'Загородный дом',
+    tag: 'Пример',
+    summary: 'Кухня, камин, лестница и ванная · пример оформления портфолио',
     photos: [
       {file: 'portfolio-sample-2-kitchen.jpg', label: 'Кухня'},
-      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная комната'},
+      {file: 'portfolio-sample-2-fireplace.jpg', label: 'Отделка камина'},
       {file: 'portfolio-sample-2-stairs.jpg', label: 'Лестница'},
-      {file: 'portfolio-sample-2-fireplace.jpg', label: 'Отделка камина'}
+      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная комната'}
     ]
   },
   {
-    title: 'Пример объекта 3',
-    summary: 'Фотографии для примера оформления портфолио.',
+    title: 'Квартира после отделки',
+    tag: 'Пример',
+    summary: 'Кухня-гостиная, прихожая, ванная и кухня · пример оформления портфолио',
     photos: [
-      {file: 'portfolio-sample-3-living-room.jpg', label: 'Гостиная'},
+      {file: 'portfolio-sample-3-living-room.jpg', label: 'Кухня-гостиная'},
       {file: 'portfolio-sample-3-hallway.jpg', label: 'Прихожая'},
       {file: 'portfolio-sample-3-bathroom.jpg', label: 'Ванная комната'},
       {file: 'portfolio-sample-3-kitchen.jpg', label: 'Кухня'}
@@ -145,40 +154,69 @@ const portfolioProjects = [
   }
 ];
 const portfolioTiles = all('.portfolio-tile');
+const portfolioControls = $('.portfolio-controls');
 const portfolioPrev = $('#portfolio-prev');
 const portfolioNext = $('#portfolio-next');
 const portfolioCount = $('#portfolio-count');
+const portfolioTag = $('#portfolio-tag');
+const portfolioStageSwitch = $('#portfolio-stage-switch');
+const portfolioStageButtons = Array.from(portfolioStageSwitch.querySelectorAll('button'));
 let portfolioProject = 0;
+
+function formatCounter(index, total) {
+  return String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+}
+
+function setPortfolioTileStage(stage) {
+  const tile = portfolioTiles[1];
+  const photo = portfolioProjects[portfolioProject].photos[1];
+  const isProgress = stage === 'progress' && Boolean(photo.progressFile);
+  const image = tile.querySelector('img');
+  const label = isProgress ? (photo.progressLabel || photo.label) : photo.label;
+  image.src = 'assets/' + (isProgress ? photo.progressFile : photo.file);
+  image.alt = label;
+  tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + label);
+  for (const btn of portfolioStageButtons) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.stage === (isProgress ? 'progress' : 'done')));
+  }
+}
 
 function showPortfolioProject(offset) {
   const count = portfolioProjects.length;
   portfolioProject = (portfolioProject + offset + count) % count;
-  const {title, summary, photos} = portfolioProjects[portfolioProject];
+  const {title, tag, summary, photos} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
+  portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
-  portfolioCount.textContent = (portfolioProject + 1) + ' / ' + count;
+  portfolioCount.textContent = formatCounter(portfolioProject, count);
   for (const [index, tile] of portfolioTiles.entries()) {
     const {file, label, details} = photos[index];
     const image = tile.querySelector('img');
     image.src = 'assets/' + file;
     image.alt = label;
-    tile.querySelector('button').setAttribute('aria-label', 'Увеличить фото: ' + label);
+    tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + label);
     tile.querySelector('h4').textContent = label;
     const link = tile.querySelector('a');
     link.hidden = !details;
     if (details) link.href = details;
   }
+  const hasStages = Boolean(photos[1].progressFile);
+  portfolioStageSwitch.hidden = !hasStages;
+  if (hasStages) setPortfolioTileStage('done');
 }
 
+for (const btn of portfolioStageButtons) {
+  btn.addEventListener('click', () => setPortfolioTileStage(btn.dataset.stage));
+}
 portfolioPrev.addEventListener('click', () => showPortfolioProject(-1));
 portfolioNext.addEventListener('click', () => showPortfolioProject(1));
-$('.portfolio-heading').addEventListener('keydown', event => {
+portfolioControls.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     showPortfolioProject(event.key === 'ArrowLeft' ? -1 : 1);
   }
 });
-portfolioPrev.hidden = portfolioNext.hidden = portfolioCount.hidden = false;
+portfolioControls.hidden = false;
 
 function showPhoto(change = 0) {
   imageIndex = (imageIndex + change + galleryItems.length) % galleryItems.length;
@@ -189,8 +227,13 @@ function showPhoto(change = 0) {
 
   const [x, y, width] = (button.dataset.crop || '0,0,0').split(',').map(Number);
   const frame = $('#image');
-  const ratio = width ? 250 / 148 : 3 / 4;
+  const ratio = width ? 250 / 148 : (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 3 / 4);
   frame.style.setProperty('--photo-ratio', ratio);
+  if (!width) {
+    img.addEventListener('load', () => {
+      if (img.naturalWidth && img.naturalHeight) frame.style.setProperty('--photo-ratio', img.naturalWidth / img.naturalHeight);
+    }, {once: true});
+  }
   if (width) {
     img.style.position = 'absolute';
     img.style.height = 'auto';

@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1"><meta name="robots" content="noindex"><title>Ваш дом 2.0 · Ремонт квартир и домов под ключ</title>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="site.js?v=7" defer></script></head>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="site.js?v=9" defer></script></head>
 <body><main id="home"><header class="hero">
 <div class="between bar"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a>
-<nav aria-label="Разделы сайта" id="nav"><a href="#projects">Портфолио</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
+<nav aria-label="Разделы сайта" id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
 <div class="row"><a href="#contact" class="btn white tiny" ><span>Обсудить проект</span><em>Связаться</em> <i aria-hidden="true">→</i></a><button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><b></b><b></b></button></div></div>
 <div class="offer"><h1>Ремонт квартир и&nbsp;домов под&nbsp;ключ <span>с&nbsp;минимальным участием с&nbsp;вашей стороны</span></h1>
 <p>Вы согласуете проект и бюджет. Мы берём на себя всё от закупки материалов до расстановки мебели.</p>
@@ -12,55 +12,67 @@
 <div class="between regions"><div><small>Где работаем</small>Крым<b>/</b> Кавказские Минеральные Воды</div></div>
 </header>
 <section id="projects">
-  <div class="portfolio-intro">
-    <h2>Портфолио</h2>
-    <div class="portfolio-heading">
-      <button type="button" class="portfolio-arrow" id="portfolio-prev" aria-controls="portfolio-grid" aria-label="Предыдущий объект" hidden>←</button>
-      <div class="portfolio-project" aria-live="polite" aria-atomic="true">
-        <h3 id="portfolio-title">Квартира у моря</h3>
-        <p id="portfolio-summary">Комплексная отделка и комплектация за 7 месяцев.</p>
-        <span id="portfolio-count" hidden>1 / 3</span>
-      </div>
-      <button type="button" class="portfolio-arrow" id="portfolio-next" aria-controls="portfolio-grid" aria-label="Следующий объект" hidden>→</button>
+  <div class="portfolio-head">
+    <h2>Реализованные проекты</h2>
+    <div class="portfolio-controls" hidden>
+      <span id="portfolio-count" aria-live="polite">01 / 03</span>
+      <button type="button" class="portfolio-arrow" id="portfolio-prev" aria-controls="portfolio-grid" aria-label="Предыдущий проект">←</button>
+      <button type="button" class="portfolio-arrow is-next" id="portfolio-next" aria-controls="portfolio-grid" aria-label="Следующий проект">→</button>
     </div>
   </div>
-  <div id="portfolio-grid" class="portfolio-grid" aria-labelledby="portfolio-title">
-    <figure class="portfolio-tile">
-      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Гостиная с видом на море">
-        <img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false">
-      </button>
-      <figcaption class="portfolio-caption">
-        <h4>Гостиная с видом на море</h4>
-        <a href="#project-1" class="link">Детали <span aria-hidden="true">→</span></a>
-      </figcaption>
-    </figure>
-    <figure class="portfolio-tile">
-      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Спальня с фреской">
-        <img loading="lazy" decoding="async" src="assets/bedroom.jpg" alt="Спальня с фреской" draggable="false">
-      </button>
-      <figcaption class="portfolio-caption">
-        <h4>Спальня с фреской</h4>
-        <a href="#project-2" class="link">Детали <span aria-hidden="true">→</span></a>
-      </figcaption>
-    </figure>
-    <figure class="portfolio-tile">
-      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная в серых тонах">
-        <img loading="lazy" decoding="async" src="assets/bathroom.jpg" alt="Ванная в серых тонах" draggable="false">
-      </button>
-      <figcaption class="portfolio-caption">
-        <h4>Ванная в серых тонах</h4>
-        <a href="#project-3" class="link">Детали <span aria-hidden="true">→</span></a>
-      </figcaption>
-    </figure>
-    <figure class="portfolio-tile">
-      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Детская со встроенной мебелью">
-        <img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Детская со встроенной мебелью" draggable="false">
-      </button>
-      <figcaption class="portfolio-caption">
-        <h4>Детская со встроенной мебелью</h4>
-        <a href="#project-4" class="link">Детали <span aria-hidden="true">→</span></a>
-      </figcaption>
-    </figure>
+  <div class="portfolio-summary-bar" aria-live="polite" aria-atomic="true">
+    <div class="portfolio-bar-title">
+      <h3 id="portfolio-title">Квартира у моря</h3>
+      <span id="portfolio-tag" class="portfolio-tag">Под ключ</span>
+    </div>
+    <p id="portfolio-summary" class="portfolio-bar-meta">86 м² площадь · 7 месяцев срок · Дистанционный контроль</p>
+    <a href="#contact" class="btn white portfolio-cta">Обсудить похожий <i aria-hidden="true">→</i></a>
+  </div>
+  <div id="portfolio-grid" class="portfolio-showcase" aria-labelledby="portfolio-title">
+    <div class="portfolio-row-top">
+      <figure class="portfolio-tile portfolio-tile-hero">
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Гостиная с видом на море">
+          <img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false">
+        </button>
+        <figcaption class="portfolio-overlay">
+          <h4 class="portfolio-pill">Гостиная с видом на море</h4>
+          <a href="#project-1" class="portfolio-pill portfolio-pill-link">Детали <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+      <figure class="portfolio-tile portfolio-tile-tall">
+        <div class="tile-stage-switch" id="portfolio-stage-switch" role="group" aria-label="Этап ремонта ванной">
+          <button type="button" data-stage="done" aria-pressed="true">Готово</button>
+          <button type="button" data-stage="progress" aria-pressed="false">В процессе</button>
+        </div>
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная в серых тонах">
+          <img loading="lazy" decoding="async" src="assets/bathroom.jpg" alt="Ванная в серых тонах" draggable="false">
+        </button>
+        <figcaption class="portfolio-overlay">
+          <h4 class="portfolio-pill">Ванная в серых тонах</h4>
+          <a href="#project-3" class="portfolio-pill portfolio-pill-link">Детали <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="portfolio-row-bottom">
+      <figure class="portfolio-tile portfolio-tile-card">
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Спальня с фреской">
+          <img loading="lazy" decoding="async" src="assets/bedroom.jpg" alt="Спальня с фреской" draggable="false">
+        </button>
+        <figcaption class="portfolio-caption">
+          <h4>Спальня с фреской</h4>
+          <a href="#project-2" class="link">Детали <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+      <figure class="portfolio-tile portfolio-tile-card">
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Детская со встроенной мебелью">
+          <img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Детская со встроенной мебелью" draggable="false">
+        </button>
+        <figcaption class="portfolio-caption">
+          <h4>Детская со встроенной мебелью</h4>
+          <a href="#project-4" class="link">Детали <span aria-hidden="true">→</span></a>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 <section class="sand grid" id="services"><div><h2>Что входит в ремонт</h2><p>Приходите с готовым дизайн-проектом или начните с нашим дизайнером. Вместе определим ваши пожелания и порядок работы.</p></div><div class="services"><div class="service"><button class="photo " aria-label="Увеличить фото. Дизайн-проект" data-photo="4"><img loading="lazy" decoding="async" src="assets/hallway.jpg" alt="Дизайн-проект" draggable="false"></button><div><h3>Дизайн-проект</h3><p>Продумываем планировку, освещение и мебель с учётом ваших пожеланий. Готовим чертежи для мастеров.</p></div></div><div class="service"><button class="photo " aria-label="Увеличить фото. Отделка" data-photo="6"><img loading="lazy" decoding="async" src="assets/bathroom-finish.jpg" alt="Отделка" draggable="false"></button><div><h3>Отделка</h3><ul class="service-list"><li>Выравниваем стены</li><li>Прокладываем инженерные сети</li><li>Заливаем стяжку</li><li>Готовим стены к финишу</li><li>Укладываем напольные покрытия</li><li>Монтируем потолки</li><li>Убираем после работ</li></ul></div></div><div class="service"><button class="photo " aria-label="Увеличить фото встроенной мебели" data-photo="7"><img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Встроенная мебель в детской" draggable="false"></button><div><h3>Комплектация</h3><p>Параллельно с отделкой подбираем с вами мебель, текстиль и декор. Организуем доставку и сборку, проводим финальный клининг.</p></div></div></div></section>
