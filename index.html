@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1"><meta name="robots" content="noindex"><title>Ваш дом 2.0 · Ремонт квартир и домов под ключ</title>
-<link rel="stylesheet" href="style.css?v=6">
-<script src="site.js?v=6" defer></script></head>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="site.js?v=7" defer></script></head>
 <body><main id="home"><header class="hero">
 <div class="between bar"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a>
 <nav aria-label="Разделы сайта" id="nav"><a href="#projects">Портфолио</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
@@ -16,28 +16,50 @@
     <small>Портфолио</small>
     <h2>Реализованные работы</h2>
   </div>
-  <div class="project-picker" role="group" aria-label="Выбрать объект" hidden>
-    <button type="button" aria-controls="portfolio-gallery" aria-pressed="true">Квартира у моря</button>
-    <button type="button" aria-controls="portfolio-gallery" aria-pressed="false">Пример объекта 2</button>
-    <button type="button" aria-controls="portfolio-gallery" aria-pressed="false">Пример объекта 3</button>
-  </div>
-  <div id="portfolio-gallery" aria-labelledby="portfolio-title">
-    <div class="portfolio-heading">
+  <div class="portfolio-heading">
+    <button type="button" class="portfolio-arrow" id="portfolio-prev" aria-controls="portfolio-grid" aria-label="Предыдущий объект" hidden>←</button>
+    <div class="portfolio-project" aria-live="polite" aria-atomic="true">
       <h3 id="portfolio-title">Квартира у моря</h3>
       <p id="portfolio-summary">Комплексная отделка и комплектация за 7 месяцев.</p>
+      <span id="portfolio-count" hidden>1 / 3</span>
     </div>
-    <figure class="portfolio-figure">
-      <div class="portfolio-frame">
-        <img id="portfolio-image" loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false">
-        <button type="button" class="portfolio-arrow" id="portfolio-prev" aria-label="Предыдущее фото" hidden>←</button>
-        <button type="button" class="portfolio-arrow" id="portfolio-next" aria-label="Следующее фото" hidden>→</button>
-      </div>
-      <figcaption class="portfolio-caption between">
-        <div class="portfolio-status" aria-live="polite" aria-atomic="true">
-          <span id="portfolio-caption">Гостиная</span>
-          <span id="portfolio-count" hidden>1 / 5</span>
-        </div>
-        <a id="portfolio-details" href="#project-1" class="link">Детали интерьера <span aria-hidden="true">→</span></a>
+    <button type="button" class="portfolio-arrow" id="portfolio-next" aria-controls="portfolio-grid" aria-label="Следующий объект" hidden>→</button>
+  </div>
+  <div id="portfolio-grid" class="portfolio-grid" aria-labelledby="portfolio-title">
+    <figure class="portfolio-tile">
+      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Гостиная с видом на море">
+        <img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false">
+      </button>
+      <figcaption class="portfolio-caption">
+        <h4>Гостиная с видом на море</h4>
+        <a href="#project-1" class="link">Детали <span aria-hidden="true">→</span></a>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-tile">
+      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Спальня с фреской">
+        <img loading="lazy" decoding="async" src="assets/bedroom.jpg" alt="Спальня с фреской" draggable="false">
+      </button>
+      <figcaption class="portfolio-caption">
+        <h4>Спальня с фреской</h4>
+        <a href="#project-2" class="link">Детали <span aria-hidden="true">→</span></a>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-tile">
+      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная в серых тонах">
+        <img loading="lazy" decoding="async" src="assets/bathroom.jpg" alt="Ванная в серых тонах" draggable="false">
+      </button>
+      <figcaption class="portfolio-caption">
+        <h4>Ванная в серых тонах</h4>
+        <a href="#project-3" class="link">Детали <span aria-hidden="true">→</span></a>
+      </figcaption>
+    </figure>
+    <figure class="portfolio-tile">
+      <button type="button" class="photo" data-photo aria-label="Увеличить фото: Детская со встроенной мебелью">
+        <img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Детская со встроенной мебелью" draggable="false">
+      </button>
+      <figcaption class="portfolio-caption">
+        <h4>Детская со встроенной мебелью</h4>
+        <a href="#project-4" class="link">Детали <span aria-hidden="true">→</span></a>
       </figcaption>
     </figure>
   </div>
@@ -77,7 +99,7 @@
 <article id="project-1" hidden><div class="between top"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a><a href="#projects" class="link">← &nbsp;Квартира у моря</a></div>
  <div class="case"><div class="title"><div class="between"><small>Отделка и комплектация</small><span>01 &nbsp; / &nbsp; 04</span></div><h1>Гостиная с видом на море</h1>
  <dl><div><dt>Площадь</dt><dd>86 м²</dd></div><div><dt>Срок ремонта</dt><dd>7 месяцев</dd></div></dl><p class="sample">Площадь указана ориентировочно.</p></div>
- <button class="photo full" aria-label="Увеличить фото. Гостиная с видом на море" data-photo="2"><img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false"></button><div class="description"><p>Узкая консоль за спинкой дивана отделяет зону отдыха от обеденного стола у окна. Из обеих зон видно море.</p><h3>Детали интерьера</h3><div class="grid"><button data-crop="0,410,436" data-photo="2"><div class="crop"><img alt="Свет над столом" style="width:220.1834862385321%;height:auto;max-width:none;position:absolute;left:0.0%;top:-158.8457723778825%" src="assets/living-room.jpg"></div>Свет над столом</button><button data-crop="186,680,600" data-photo="2"><div class="crop"><img alt="Консоль за диваном" style="width:160.0%;height:auto;max-width:none;position:absolute;left:-31.0%;top:-191.44144144144144%" src="assets/living-room.jpg"></div>Консоль за диваном</button></div>
+ <button class="photo full" aria-label="Увеличить фото. Гостиная с видом на море" data-photo="2"><img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false"></button><div class="description"><p>Узкая консоль за спинкой дивана отделяет зону отдыха от обеденного стола у окна. Из обеих зон видно море.</p><h3>Детали интерьера</h3><div class="grid"><button data-crop="0,410,436" data-photo="2"><div class="crop"><img alt="Свет над столом" style="width:220.1834862385321%;height:auto;max-width:none;position:absolute;left:0.0%;top:-158.8457723778825%" src="assets/living-room.jpg"></div>Свет над столом</button><button data-crop="186,680,600" data-photo="2"><div class="crop"><img alt="Консоль за диваном" style="width:160.0%;height:auto;max-width:none;position:absolute;left:-31.0%;top:-191.44144144144144%" src="assets/living-room.jpg"></div>Консоль за диваном</button><button type="button" data-photo><div class="crop"><img loading="lazy" decoding="async" src="assets/sea-apartment-kitchen.jpg" alt="Кухня"></div>Кухня</button></div>
  <a href="#contact" class="btn " >Обсудить проект <i aria-hidden="true">→</i></a></div></div>
  <div class="between bottom"><a href="#projects" class="link">Квартира у моря</a><a href="#project-2" class="link">Следующая комната &nbsp;→</a></div></article><article id="project-2" hidden><div class="between top"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a><a href="#projects" class="link">← &nbsp;Квартира у моря</a></div>
  <div class="case"><div class="title"><div class="between"><small>Освещение и декор</small><span>02 &nbsp; / &nbsp; 04</span></div><h1>Спальня с фреской</h1></div>
