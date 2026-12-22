@@ -5,12 +5,21 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const main = $('#home');
 const nav = $('#nav');
 const menu = $('#menu');
+const contact = $('#contact');
+const floatingContact = $('#contact-float');
+const headerContact = $('.bar .tiny');
 const projects = all('main > section, article');
 const viewer = $('#viewer');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNav = matchMedia('(max-width: 940px)');
 const baseTitle = document.title;
 
+const form = $('#request-form');
+const attachment = $('#file');
+const selectFile = $('#selectfile');
+const removeFile = $('#removefile');
+const error = $('#error');
+let estimate = '';
 let currentRoute;
 let galleryItems = [];
 let imageIndex = 0;
@@ -28,6 +37,20 @@ document.addEventListener('pointerdown', event => {
   if (!event.target.closest('.bar')) toggleMenu(false);
 });
 
+function onScreen(element) {
+  const box = element.getBoundingClientRect();
+  return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+}
+
+function updateFloatingContact() {
+  const hidden = onScreen(headerContact) || onScreen(contact);
+  if (floatingContact.hidden !== hidden) floatingContact.hidden = hidden;
+}
+
+const visibility = new IntersectionObserver(updateFloatingContact);
+visibility.observe(headerContact);
+visibility.observe(contact);
+
 function route(focus = true, smooth = false) {
   const hash = location.hash.slice(1);
   const target = projects.find(element => element.id === hash) || main;
@@ -39,6 +62,8 @@ function route(focus = true, smooth = false) {
   }
   document.title = isProject ? target.querySelector('h1').textContent + ' · Ваш дом 2.0' : baseTitle;
   toggleMenu(false);
+  estimate = target === contact ? history.state?.estimate || '' : '';
+  updateFile();
 
   const heading = target.querySelector('h1, h2');
   if (focus && heading) {
@@ -50,6 +75,7 @@ function route(focus = true, smooth = false) {
     window.scrollTo({top, behavior: smooth && !switched && !reducedMotion.matches ? 'smooth' : 'instant'});
   }
   currentRoute = location.hash;
+  updateFloatingContact();
 }
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -57,7 +83,10 @@ all('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const hash = link.hash;
-  if (hash !== location.hash) history.pushState(null, '', hash);
+  const state = {estimate: link.dataset.estimate || ''};
+  if (hash !== location.hash || state.estimate !== (history.state?.estimate || '')) {
+    history.pushState(state, '', hash);
+  }
   route(true, true);
 }));
 window.addEventListener('popstate', () => {
@@ -143,4 +172,50 @@ document.addEventListener('keydown', event => {
   }
 });
 
+function updateFile() {
+  const selected = attachment.files[0];
+  selectFile.querySelector('span').textContent = selected?.name ||
+    (estimate === 'no' ? 'Прикрепить планировку' : 'Прикрепить проект');
+  removeFile.hidden = !selected;
+}
+
+function clearError() {
+  error.textContent = '';
+  for (const field of form.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
+}
+
+function showError(field, text) {
+  clearError();
+  field.setAttribute('aria-invalid', 'true');
+  error.textContent = text;
+  field.focus();
+}
+
+selectFile.addEventListener('click', () => attachment.click());
+attachment.addEventListener('change', () => {
+  clearError();
+  const selected = attachment.files[0];
+  if (selected) {
+    let issue = '';
+    if (!/\.(pdf|jpe?g|png|webp|docx?|dwg|zip)$/i.test(selected.name)) {
+      issue = 'Выберите PDF, фото, DOC, DWG или ZIP.';
+    } else if (selected.size > 10 * 1024 * 1024 || selected.size === 0) {
+      issue = selected.size === 0 ? 'Файл пуст. Выберите другой файл.' : 'Размер файла превышает 10 МБ.';
+    }
+    if (issue) {
+      attachment.value = '';
+      showError(selectFile, issue);
+    }
+  }
+  updateFile();
+});
+removeFile.addEventListener('click', () => {
+  attachment.value = '';
+  clearError();
+  updateFile();
+  selectFile.focus();
+});
+form.addEventListener('input', clearError);
+// Keep the form local until the submission endpoint is configured.
+form.addEventListener('submit', event => event.preventDefault());
 route(Boolean(location.hash));
