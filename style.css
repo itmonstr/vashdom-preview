@@ -41,10 +41,9 @@ main {
   pointer-events: none;
 }
 .hero::before {
-  /* Keep the render's edge pixels outside the visible frame. */
-  inset: -18px -40px;
+  inset: 0;
   z-index: -2;
-  background: url('assets/hero.webp') center / cover no-repeat;
+  background: url('assets/hero-interior.webp') center / cover no-repeat;
 }
 .hero::after {
   inset: 0;
