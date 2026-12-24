@@ -300,13 +300,6 @@ const portfolioProjects = [
           {file: 'portfolio-sample-2-stairs.jpg', alt: 'Лестница из керамогранита под дерево'},
           {file: 'house-stairs-dark.jpg', alt: 'Лестница на второй этаж в тёмном тоне'}
         ]
-      },
-      {
-        name: 'Комнаты и отделка',
-        photos: [
-          {file: 'house-window.jpg', alt: 'Окно со скрытой подсветкой ниши штор'},
-          {file: 'house-waterproof.jpg', alt: 'Гидроизоляция санузла перед укладкой'}
-        ]
       }
     ]
   },
