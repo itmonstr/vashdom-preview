@@ -252,17 +252,17 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Ванная и душевая',
+        name: 'Прихожая',
         photos: [
-          {file: 'dobrogorod-shower.jpg', alt: 'Душевая со стеклянной кабиной'},
-          {file: 'dobrogorod-mirror.jpg', alt: 'Умывальник с овальным зеркалом и бра'},
-          {file: 'dobrogorod-tray.jpg', alt: 'Устройство душевого поддона с СВП'}
+          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой', pos: 'center 72%'}
         ]
       },
       {
-        name: 'Прихожая',
+        name: 'Ванная и душевая',
         photos: [
-          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой'}
+          {file: 'dobrogorod-mirror.jpg', alt: 'Умывальник с овальным зеркалом и бра'},
+          {file: 'dobrogorod-shower.jpg', alt: 'Душевая со стеклянной кабиной'},
+          {file: 'dobrogorod-tray.jpg', alt: 'Устройство душевого поддона с СВП'}
         ]
       },
       {
@@ -366,10 +366,11 @@ function renderRoomSlide(tile, roomIndex, slideIndex) {
   const total = Math.min(room.photos.length, 3);
   const idx = ((slideIndex % total) + total) % total;
   roomSlideIndices[roomIndex] = idx;
-  const {file, alt} = room.photos[idx];
+  const {file, alt, pos} = room.photos[idx];
   const image = tile.querySelector('img');
   image.src = 'assets/' + file;
   image.alt = alt;
+  image.style.objectPosition = pos || '';
   tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + alt);
   const carousel = tile.querySelector('.tile-carousel');
   if (carousel) {
