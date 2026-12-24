@@ -244,6 +244,7 @@ const portfolioProjects = [
     title: 'ЖК «Доброгород»',
     tag: 'Севастополь',
     summary: 'Срок 6 месяцев · Комплексная отделка и инженерия',
+    portrait: true,
     rooms: [
       {
         name: 'Кухня',
@@ -254,8 +255,8 @@ const portfolioProjects = [
       {
         name: 'Прихожая и коридор',
         photos: [
-          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой', pos: 'center 72%'},
-          {file: 'dobrogorod-door.jpg', alt: 'Коридор: 3D-панели и белые двери с чёрной фурнитурой', pos: 'center 38%'}
+          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой'},
+          {file: 'dobrogorod-door.jpg', alt: 'Коридор: 3D-панели и белые двери с чёрной фурнитурой'}
         ]
       },
       {
@@ -301,6 +302,7 @@ const portfolioProjects = [
     title: 'ЖК «Море Ялта»',
     tag: 'Гурзуф · 4 мес',
     summary: 'Срок 4 месяца · Этап отделки и подготовки',
+    portrait: true,
     rooms: [
       {
         name: 'Акцентная стена из гальки',
@@ -526,7 +528,7 @@ function showPortfolioProject(targetIndex, absolute = false) {
   portfolioProject = absolute
     ? ((targetIndex % count) + count) % count
     : (portfolioProject + targetIndex + count) % count;
-  const {title, tag, summary, rooms, video} = portfolioProjects[portfolioProject];
+  const {title, tag, summary, rooms, video, portrait} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
   portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
@@ -538,7 +540,9 @@ function showPortfolioProject(targetIndex, absolute = false) {
   const rows = [];
   if (rooms.length <= 3) {
     const row = document.createElement('div');
-    row.className = 'portfolio-row-even' + (rooms.length === 3 ? ' is-three' : rooms.length === 1 ? ' is-one' : '');
+    row.className = 'portfolio-row-even'
+      + (rooms.length === 3 ? ' is-three' : rooms.length === 1 ? ' is-one' : '')
+      + (portrait ? ' is-portrait' : '');
     rooms.forEach((room, i) => row.append(createRoomTile(room, i, 'portfolio-tile-card')));
     rows.push(row);
   } else {
