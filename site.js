@@ -162,6 +162,14 @@ const portfolioProjects = [
     title: 'ЖК «Приморский Парк Хаус»',
     tag: 'Ялта · Под ключ',
     summary: '80 м² · Срок 8 месяцев · Отделка и комплектация',
+    video: {
+      src: 'assets/primorsky-walkthrough.mp4',
+      poster: 'assets/primorsky-walkthrough-poster.jpg',
+      kicker: 'Видеообзор объекта · 0:40',
+      title: 'Прогулка по готовой квартире',
+      text: 'Снято на телефон после завершения отделки и сборки мебели — без рендеров и ретуши. Видно реальный свет, стыки, стеклянную перегородку и панорамный вид на море.',
+      tags: ['Без ретуши', 'ЖК «Приморский Парк Хаус»', '80 м² · Ялта']
+    },
     rooms: [
       {
         name: 'Гостиная и кухня',
@@ -481,12 +489,56 @@ function createRoomTile(room, roomIndex, variant) {
   return figure;
 }
 
+function createProjectVideo(videoData) {
+  const card = document.createElement('div');
+  card.className = 'portfolio-video-card';
+
+  const frame = document.createElement('div');
+  frame.className = 'portfolio-video-frame';
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.poster = videoData.poster;
+  video.setAttribute('aria-label', videoData.title);
+  const source = document.createElement('source');
+  source.src = videoData.src;
+  source.type = 'video/mp4';
+  video.append(source);
+  frame.append(video);
+
+  const info = document.createElement('div');
+  info.className = 'portfolio-video-info';
+  const kicker = document.createElement('small');
+  kicker.textContent = videoData.kicker;
+  const heading = document.createElement('h3');
+  heading.textContent = videoData.title;
+  const text = document.createElement('p');
+  text.textContent = videoData.text;
+  const tags = document.createElement('div');
+  tags.className = 'portfolio-video-tags';
+  for (const label of videoData.tags) {
+    const span = document.createElement('span');
+    span.textContent = label;
+    tags.append(span);
+  }
+  const cta = document.createElement('a');
+  cta.href = '#contact';
+  cta.className = 'btn';
+  cta.innerHTML = 'Обсудить похожий проект <i aria-hidden="true">→</i>';
+  cta.addEventListener('click', handleHashLink);
+
+  info.append(kicker, heading, text, tags, cta);
+  card.append(frame, info);
+  return card;
+}
+
 function showPortfolioProject(targetIndex, absolute = false) {
   const count = portfolioProjects.length;
   portfolioProject = absolute
     ? ((targetIndex % count) + count) % count
     : (portfolioProject + targetIndex + count) % count;
-  const {title, tag, summary, rooms} = portfolioProjects[portfolioProject];
+  const {title, tag, summary, rooms, video} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
   portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
@@ -513,6 +565,7 @@ function showPortfolioProject(targetIndex, absolute = false) {
     rest.forEach((room, i) => bottomRow.append(createRoomTile(room, i + 2, 'portfolio-tile-card')));
     rows.push(bottomRow);
   }
+  if (video) rows.push(createProjectVideo(video));
   portfolioGrid.replaceChildren(...rows);
 }
 
