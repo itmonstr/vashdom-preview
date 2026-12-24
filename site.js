@@ -196,6 +196,41 @@ const portfolioProjects = [
     ]
   },
   {
+    title: 'ЖК «Море Ялта»',
+    tag: 'Гурзуф · 5 мес',
+    summary: 'Срок 5 месяцев · Отделка и комплектация под ключ',
+    rooms: [
+      {
+        name: 'Кухня-гостиная',
+        photos: [
+          {file: 'gurzuf5-kitchen-wide.jpg', alt: 'Кухня-гостиная с островом и линейным светом'},
+          {file: 'gurzuf5-kitchen-lights.jpg', alt: 'Кухня с изумрудными фасадами и плетёными светильниками'},
+          {file: 'gurzuf5-kitchen-front.jpg', alt: 'Фронтальная зона кухни с фартуком под мрамор'}
+        ]
+      },
+      {
+        name: 'Обеденная зона',
+        photos: [
+          {file: 'gurzuf5-dining.jpg', alt: 'Обеденная зона у окна с круглым столом'}
+        ]
+      },
+      {
+        name: 'Спальня',
+        photos: [
+          {file: 'gurzuf5-bedroom-1.jpg', alt: 'Спальня с зелёной акцентной стеной и изголовьем из ротанга'},
+          {file: 'gurzuf5-bedroom-2.jpg', alt: 'Зона ТВ, декоративные обои и диван в спальне'}
+        ]
+      },
+      {
+        name: 'Детали кухни',
+        photos: [
+          {file: 'gurzuf5-detail-1.jpg', alt: 'Рабочая поверхность, индукционная панель и подсветка фартука'},
+          {file: 'gurzuf5-detail-2.jpg', alt: 'Крупный план мраморного фартука и подсветки'}
+        ]
+      }
+    ]
+  },
+  {
     title: 'ЖК «Доброгород»',
     tag: 'Севастополь',
     summary: 'Срок 6 месяцев · Комплексная отделка и инженерия',
@@ -235,9 +270,10 @@ const portfolioProjects = [
     summary: '120 м² · Срок 12 месяцев · Полный цикл работ',
     rooms: [
       {
-        name: 'Кухня',
+        name: 'Кухня-гостиная',
         photos: [
-          {file: 'portfolio-sample-2-kitchen.jpg', alt: 'Кухня с деревянным потолком и балками'}
+          {file: 'portfolio-sample-2-kitchen.jpg', alt: 'Кухня с деревянным потолком и балками'},
+          {file: 'portfolio-sample-3-living-room.jpg', alt: 'Общий вид кухни-гостиной с барной стойкой'}
         ]
       },
       {
