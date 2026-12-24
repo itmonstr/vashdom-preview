@@ -124,15 +124,23 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .portfolio-arrow {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 46px;
   height: 46px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: white;
   color: var(--ink);
-  font: 22px/1 Arial, sans-serif;
+  line-height: 0;
+}
+.portfolio-arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 .portfolio-arrow.is-next { border-color: var(--orange); color: #b8530c; }
 .portfolio-arrow:hover { border-color: var(--orange); background: var(--orange); color: var(--ink); }
@@ -965,7 +973,7 @@ section { padding-block: clamp(56px, 6.1vw, 94px); }
   .portfolio-tabs button { min-height: 40px; padding: 0 14px; font-size: 13px; flex: none; }
   .portfolio-controls { width: 100%; justify-content: flex-end; }
   #portfolio-count { margin-right: auto; font-size: 15px; }
-  .portfolio-arrow { width: 42px; height: 42px; font-size: 20px; }
+  .portfolio-arrow { width: 42px; height: 42px; }
   .portfolio-summary-bar { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; border-radius: 20px; margin-bottom: 14px; }
   .portfolio-bar-title h3 { font-size: 21px; }
   .portfolio-bar-meta { order: 0; text-align: left; font-size: 14px; }
