@@ -173,7 +173,6 @@ const portfolioProjects = [
     rooms: [
       {
         name: 'Гостиная и кухня',
-        details: '#project-1',
         photos: [
           {file: 'living-room.jpg', alt: 'Гостиная с видом на море'},
           {file: 'sea-apartment-kitchen.jpg', alt: 'Кухня со встроенной техникой'}
@@ -181,7 +180,6 @@ const portfolioProjects = [
       },
       {
         name: 'Ванная',
-        details: '#project-3',
         photos: [
           {file: 'bathroom.jpg', alt: 'Ванная в серых тонах'},
           {file: 'bathroom-finish.jpg', alt: 'Ванная — керамогранит и сантехника'},
@@ -190,7 +188,6 @@ const portfolioProjects = [
       },
       {
         name: 'Спальня',
-        details: '#project-2',
         photos: [
           {file: 'bedroom.jpg', alt: 'Спальня с фреской'},
           {file: 'bedroom-furniture.jpg', alt: 'Спальня с отделкой панелями'}
@@ -198,7 +195,6 @@ const portfolioProjects = [
       },
       {
         name: 'Детская',
-        details: '#project-4',
         photos: [
           {file: 'kids-room.jpg', alt: 'Детская со встроенной мебелью'}
         ]
@@ -294,32 +290,6 @@ const portfolioProjects = [
         photos: [
           {file: 'portfolio-sample-2-stairs.jpg', alt: 'Лестница из керамогранита под дерево'},
           {file: 'house-stairs-dark.jpg', alt: 'Лестница на второй этаж в тёмном тоне'}
-        ]
-      }
-    ]
-  },
-  {
-    title: 'ЖК «Море Ялта»',
-    tag: 'Гурзуф · 4 мес',
-    summary: 'Срок 4 месяца · Этап отделки и подготовки',
-    portrait: true,
-    rooms: [
-      {
-        name: 'Акцентная стена из гальки',
-        photos: [
-          {file: 'gurzuf-pebble-wall.jpg', alt: 'Декоративная стена из гальки в комнате'}
-        ]
-      },
-      {
-        name: 'Окно и отопление',
-        photos: [
-          {file: 'gurzuf-sill.jpg', alt: 'Подоконник и выводы отопления'}
-        ]
-      },
-      {
-        name: 'Лоджия',
-        photos: [
-          {file: 'gurzuf-loggia.jpg', alt: 'Подготовка и защита остекления лоджии'}
         ]
       }
     ]
