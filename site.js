@@ -240,7 +240,6 @@ const portfolioProjects = [
     title: 'ЖК «Доброгород»',
     tag: 'Севастополь',
     summary: 'Срок 6 месяцев · Комплексная отделка и инженерия',
-    portrait: true,
     rooms: [
       {
         name: 'Кухня',
@@ -476,7 +475,7 @@ function showPortfolioProject(targetIndex, absolute = false) {
   portfolioProject = absolute
     ? ((targetIndex % count) + count) % count
     : (portfolioProject + targetIndex + count) % count;
-  const {title, tag, summary, rooms, video, portrait} = portfolioProjects[portfolioProject];
+  const {title, tag, summary, rooms, video} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
   portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
@@ -488,9 +487,7 @@ function showPortfolioProject(targetIndex, absolute = false) {
   const rows = [];
   if (rooms.length <= 3) {
     const row = document.createElement('div');
-    row.className = 'portfolio-row-even'
-      + (rooms.length === 3 ? ' is-three' : rooms.length === 1 ? ' is-one' : '')
-      + (portrait ? ' is-portrait' : '');
+    row.className = 'portfolio-row-even' + (rooms.length === 3 ? ' is-three' : rooms.length === 1 ? ' is-one' : '');
     rooms.forEach((room, i) => row.append(createRoomTile(room, i, 'portfolio-tile-card')));
     rows.push(row);
   } else {

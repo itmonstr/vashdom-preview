@@ -221,7 +221,7 @@ main {
 .portfolio-row-even .portfolio-tile-card .photo {
   aspect-ratio: 4 / 3;
 }
-.portfolio-row-even.is-portrait .portfolio-tile-card .photo {
+.portfolio-row-even.is-three .portfolio-tile-card .photo {
   aspect-ratio: 3 / 4;
 }
 .portfolio-row-bottom.is-single {
@@ -1048,7 +1048,7 @@ section { padding-block: clamp(56px, 6.1vw, 94px); }
   .portfolio-overlay { inset: auto 12px 12px; gap: 8px; }
   .portfolio-pill { padding: 7px 12px; font-size: 13px; }
   .portfolio-tile-card .photo, .portfolio-row-bottom.is-single .portfolio-tile-card .photo { aspect-ratio: 4 / 3; border-radius: 20px; }
-  .portfolio-row-even.is-portrait .portfolio-tile-card .photo { aspect-ratio: 3 / 4; }
+  .portfolio-row-even.is-three .portfolio-tile-card .photo { aspect-ratio: 3 / 4; }
   .tile-carousel { top: 10px; left: 10px; font-size: 12px; }
   .tile-nav { width: 30px; height: 30px; font-size: 18px; }
   .portfolio-caption { flex-direction: row; align-items: baseline; padding: 13px 16px 15px; }
