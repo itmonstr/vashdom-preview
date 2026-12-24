@@ -776,17 +776,36 @@ main {
 .channel-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 16px 0 13px;
   border-radius: 999px;
   background: white;
   border: 1px solid var(--line);
   color: var(--ink);
   font-size: 15px;
   font-weight: 600;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
 }
-.channel-btn:hover { border-color: var(--orange); background: var(--orange); color: var(--ink); }
+.channel-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+.channel-arrow {
+  color: var(--muted);
+  font-size: 14px;
+  margin-left: -2px;
+}
+.channel-btn:hover {
+  border-color: var(--orange);
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(29, 29, 27, .09);
+}
+.channel-btn:hover .channel-arrow { color: #b9520b; }
 .contact-note {
   min-height: 20px;
   margin-top: 10px;
@@ -873,6 +892,16 @@ input[aria-invalid="true"], .attach button[aria-invalid="true"] { outline: 2px s
   color: var(--ink);
   font-size: 15px;
   font-weight: 600;
+}
+.menu-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.menu-channel .channel-icon {
+  width: 18px;
+  height: 18px;
 }
 .contact-menu a i,
 .contact-menu button i {
