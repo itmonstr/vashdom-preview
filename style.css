@@ -297,7 +297,8 @@ main {
   border-radius: 24px;
 }
 .portfolio-tile-hero .photo::after,
-.portfolio-tile-tall .photo::after {
+.portfolio-tile-tall .photo::after,
+.portfolio-tile-card .photo::after {
   opacity: 1;
   transform: none;
   right: 16px;
@@ -334,15 +335,9 @@ main {
   white-space: nowrap;
 }
 .portfolio-pill-link:hover { background: var(--orange); color: var(--ink); }
-.portfolio-tile-card {
-  background: white;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid #e7e5df;
-}
 .portfolio-tile-card .photo {
   aspect-ratio: 4 / 3;
-  border-radius: 0;
+  border-radius: 24px;
 }
 .portfolio-caption {
   display: flex;
@@ -1049,11 +1044,10 @@ section { padding-block: clamp(56px, 6.1vw, 94px); }
   .portfolio-row-top { grid-template-columns: 1fr; }
   .portfolio-row-bottom, .portfolio-row-bottom.is-three, .portfolio-row-even, .portfolio-row-even.is-three { grid-template-columns: 1fr; }
   .portfolio-tile-hero .photo, .portfolio-tile-tall .photo { aspect-ratio: 4 / 3; min-height: 0; border-radius: 20px; }
-  .portfolio-tile-hero .photo::after, .portfolio-tile-tall .photo::after { right: 12px; top: 12px; width: 32px; height: 32px; font-size: 20px; }
+  .portfolio-tile-hero .photo::after, .portfolio-tile-tall .photo::after, .portfolio-tile-card .photo::after { right: 12px; top: 12px; width: 32px; height: 32px; font-size: 20px; }
   .portfolio-overlay { inset: auto 12px 12px; gap: 8px; }
   .portfolio-pill { padding: 7px 12px; font-size: 13px; }
-  .portfolio-tile-card { border-radius: 20px; }
-  .portfolio-tile-card .photo, .portfolio-row-bottom.is-single .portfolio-tile-card .photo { aspect-ratio: 4 / 3; }
+  .portfolio-tile-card .photo, .portfolio-row-bottom.is-single .portfolio-tile-card .photo { aspect-ratio: 4 / 3; border-radius: 20px; }
   .portfolio-row-even.is-portrait .portfolio-tile-card .photo { aspect-ratio: 3 / 4; }
   .tile-carousel { top: 10px; left: 10px; font-size: 12px; }
   .tile-nav { width: 30px; height: 30px; font-size: 18px; }

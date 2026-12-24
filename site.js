@@ -405,45 +405,23 @@ function createRoomTile(room, roomIndex, variant) {
     }, {passive: true});
   }
 
-  const isOverlay = variant !== 'portfolio-tile-card';
-  if (isOverlay) {
-    if (carousel) figure.append(carousel);
-    figure.append(photoBtn);
-    const caption = document.createElement('figcaption');
-    caption.className = 'portfolio-overlay';
-    const title = document.createElement('h4');
-    title.className = 'portfolio-pill';
-    title.textContent = room.name;
-    caption.append(title);
-    if (room.details) {
-      const link = document.createElement('a');
-      link.href = room.details;
-      link.className = 'portfolio-pill portfolio-pill-link';
-      link.innerHTML = 'Детали <span aria-hidden="true">→</span>';
-      link.addEventListener('click', handleHashLink);
-      caption.append(link);
-    }
-    figure.append(caption);
-  } else {
-    const media = document.createElement('div');
-    media.className = 'tile-media';
-    if (carousel) media.append(carousel);
-    media.append(photoBtn);
-    const caption = document.createElement('figcaption');
-    caption.className = 'portfolio-caption';
-    const title = document.createElement('h4');
-    title.textContent = room.name;
-    caption.append(title);
-    if (room.details) {
-      const link = document.createElement('a');
-      link.href = room.details;
-      link.className = 'link';
-      link.innerHTML = 'Детали <span aria-hidden="true">→</span>';
-      link.addEventListener('click', handleHashLink);
-      caption.append(link);
-    }
-    figure.append(media, caption);
+  if (carousel) figure.append(carousel);
+  figure.append(photoBtn);
+  const caption = document.createElement('figcaption');
+  caption.className = 'portfolio-overlay';
+  const title = document.createElement('h4');
+  title.className = 'portfolio-pill';
+  title.textContent = room.name;
+  caption.append(title);
+  if (room.details) {
+    const link = document.createElement('a');
+    link.href = room.details;
+    link.className = 'portfolio-pill portfolio-pill-link';
+    link.innerHTML = 'Детали <span aria-hidden="true">→</span>';
+    link.addEventListener('click', handleHashLink);
+    caption.append(link);
   }
+  figure.append(caption);
 
   renderRoomSlide(figure, roomIndex, 0);
   return figure;
