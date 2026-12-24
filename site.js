@@ -120,9 +120,9 @@ function route(focus = true, smooth = false) {
   updateFloatingContact();
 }
 
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-all('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+function handleHashLink(event) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.currentTarget;
   event.preventDefault();
   const hash = link.hash;
   const state = {estimate: link.dataset.estimate || ''};
@@ -130,7 +130,10 @@ all('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
     history.pushState(state, '', hash);
   }
   route(true, true);
-}));
+}
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+all('a[href^="#"]').forEach(link => link.addEventListener('click', handleHashLink));
 window.addEventListener('popstate', () => {
   if (viewer.open) viewer.close();
   route();
@@ -186,10 +189,15 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Детская и прихожая',
+        name: 'Детская',
         details: '#project-4',
         photos: [
-          {file: 'kids-room.jpg', alt: 'Детская со встроенной мебелью'},
+          {file: 'kids-room.jpg', alt: 'Детская со встроенной мебелью'}
+        ]
+      },
+      {
+        name: 'Прихожая',
+        photos: [
           {file: 'hallway.jpg', alt: 'Прихожая с линейной подсветкой'}
         ]
       }
@@ -209,12 +217,6 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Обеденная зона',
-        photos: [
-          {file: 'gurzuf5-dining.jpg', alt: 'Обеденная зона у окна с круглым столом'}
-        ]
-      },
-      {
         name: 'Спальня',
         photos: [
           {file: 'gurzuf5-bedroom-1.jpg', alt: 'Спальня с зелёной акцентной стеной и изголовьем из ротанга'},
@@ -222,10 +224,10 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Детали кухни',
+        name: 'Обеденная зона',
         photos: [
-          {file: 'gurzuf5-detail-1.jpg', alt: 'Рабочая поверхность, индукционная панель и подсветка фартука'},
-          {file: 'gurzuf5-detail-2.jpg', alt: 'Крупный план мраморного фартука и подсветки'}
+          {file: 'gurzuf5-dining.jpg', alt: 'Обеденная зона у окна с круглым столом'},
+          {file: 'gurzuf5-detail-1.jpg', alt: 'Рабочая зона кухни и подсветка фартука'}
         ]
       }
     ]
@@ -326,8 +328,7 @@ const portfolioProjects = [
     ]
   }
 ];
-const portfolioTiles = all('.portfolio-tile');
-const portfolioRowBottom = $('#portfolio-row-bottom');
+const portfolioGrid = $('#portfolio-grid');
 const portfolioControls = $('.portfolio-controls');
 const portfolioTabs = $('.portfolio-tabs');
 const portfolioTabButtons = all('.portfolio-tabs button');
@@ -336,19 +337,34 @@ const portfolioNext = $('#portfolio-next');
 const portfolioCount = $('#portfolio-count');
 const portfolioTag = $('#portfolio-tag');
 let portfolioProject = 0;
-let roomSlideIndices = [0, 0, 0, 0];
+let roomSlideIndices = [];
 
 function formatCounter(index, total) {
   return String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
 }
 
-function renderRoomSlide(tileIndex, slideIndex) {
-  const room = portfolioProjects[portfolioProject].rooms[tileIndex];
-  const tile = portfolioTiles[tileIndex];
-  if (!room || !tile) return;
+function openPortfolioLightbox(roomIndex) {
+  const rooms = portfolioProjects[portfolioProject].rooms;
+  galleryItems = [];
+  let startIdx = 0;
+  rooms.forEach((room, rIdx) => {
+    room.photos.slice(0, 3).forEach((photo, pIdx) => {
+      if (rIdx === roomIndex && pIdx === (roomSlideIndices[roomIndex] || 0)) startIdx = galleryItems.length;
+      galleryItems.push(photo);
+    });
+  });
+  imageIndex = startIdx;
+  touchStart = undefined;
+  showPhoto();
+  openDialog(viewer);
+}
+
+function renderRoomSlide(tile, roomIndex, slideIndex) {
+  const room = portfolioProjects[portfolioProject].rooms[roomIndex];
+  if (!room) return;
   const total = Math.min(room.photos.length, 3);
   const idx = ((slideIndex % total) + total) % total;
-  roomSlideIndices[tileIndex] = idx;
+  roomSlideIndices[roomIndex] = idx;
   const {file, alt} = room.photos[idx];
   const image = tile.querySelector('img');
   image.src = 'assets/' + file;
@@ -359,6 +375,110 @@ function renderRoomSlide(tileIndex, slideIndex) {
     carousel.hidden = total < 2;
     carousel.querySelector('.tile-counter').textContent = (idx + 1) + ' / ' + total;
   }
+}
+
+function createRoomTile(room, roomIndex, variant) {
+  const photos = room.photos.slice(0, 3);
+  const figure = document.createElement('figure');
+  figure.className = 'portfolio-tile ' + variant;
+
+  const photoBtn = document.createElement('button');
+  photoBtn.type = 'button';
+  photoBtn.className = 'photo';
+  photoBtn.dataset.photo = '';
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.draggable = false;
+  photoBtn.append(img);
+  photoBtn.addEventListener('click', () => openPortfolioLightbox(roomIndex));
+
+  let carousel = null;
+  if (photos.length > 1) {
+    carousel = document.createElement('div');
+    carousel.className = 'tile-carousel';
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'tile-nav tile-prev';
+    prev.setAttribute('aria-label', 'Предыдущее фото комнаты');
+    prev.textContent = '‹';
+    const counter = document.createElement('span');
+    counter.className = 'tile-counter';
+    counter.setAttribute('aria-live', 'polite');
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'tile-nav tile-next';
+    next.setAttribute('aria-label', 'Следующее фото комнаты');
+    next.textContent = '›';
+    prev.addEventListener('click', event => {
+      event.stopPropagation();
+      renderRoomSlide(figure, roomIndex, roomSlideIndices[roomIndex] - 1);
+    });
+    next.addEventListener('click', event => {
+      event.stopPropagation();
+      renderRoomSlide(figure, roomIndex, roomSlideIndices[roomIndex] + 1);
+    });
+    carousel.append(prev, counter, next);
+
+    let sx;
+    let sy;
+    photoBtn.addEventListener('touchstart', event => {
+      sx = event.touches[0].clientX;
+      sy = event.touches[0].clientY;
+    }, {passive: true});
+    photoBtn.addEventListener('touchend', event => {
+      if (sx === undefined) return;
+      const dx = event.changedTouches[0].clientX - sx;
+      const dy = event.changedTouches[0].clientY - sy;
+      sx = sy = undefined;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        renderRoomSlide(figure, roomIndex, roomSlideIndices[roomIndex] + (dx > 0 ? -1 : 1));
+      }
+    }, {passive: true});
+  }
+
+  const isOverlay = variant !== 'portfolio-tile-card';
+  if (isOverlay) {
+    if (carousel) figure.append(carousel);
+    figure.append(photoBtn);
+    const caption = document.createElement('figcaption');
+    caption.className = 'portfolio-overlay';
+    const title = document.createElement('h4');
+    title.className = 'portfolio-pill';
+    title.textContent = room.name;
+    caption.append(title);
+    if (room.details) {
+      const link = document.createElement('a');
+      link.href = room.details;
+      link.className = 'portfolio-pill portfolio-pill-link';
+      link.innerHTML = 'Детали <span aria-hidden="true">→</span>';
+      link.addEventListener('click', handleHashLink);
+      caption.append(link);
+    }
+    figure.append(caption);
+  } else {
+    const media = document.createElement('div');
+    media.className = 'tile-media';
+    if (carousel) media.append(carousel);
+    media.append(photoBtn);
+    const caption = document.createElement('figcaption');
+    caption.className = 'portfolio-caption';
+    const title = document.createElement('h4');
+    title.textContent = room.name;
+    caption.append(title);
+    if (room.details) {
+      const link = document.createElement('a');
+      link.href = room.details;
+      link.className = 'link';
+      link.innerHTML = 'Детали <span aria-hidden="true">→</span>';
+      link.addEventListener('click', handleHashLink);
+      caption.append(link);
+    }
+    figure.append(media, caption);
+  }
+
+  renderRoomSlide(figure, roomIndex, 0);
+  return figure;
 }
 
 function showPortfolioProject(targetIndex, absolute = false) {
@@ -374,48 +494,26 @@ function showPortfolioProject(targetIndex, absolute = false) {
   for (const tab of portfolioTabButtons) {
     tab.setAttribute('aria-selected', String(Number(tab.dataset.project) === portfolioProject));
   }
-  roomSlideIndices = [0, 0, 0, 0];
-  for (const [index, tile] of portfolioTiles.entries()) {
-    const room = rooms[index];
-    tile.hidden = !room;
-    if (!room) continue;
-    tile.querySelector('h4').textContent = room.name;
-    const link = tile.querySelector('a');
-    link.hidden = !room.details;
-    if (room.details) link.href = room.details;
-    renderRoomSlide(index, 0);
+  roomSlideIndices = rooms.map(() => 0);
+  const rows = [];
+  if (rooms.length <= 3) {
+    const row = document.createElement('div');
+    row.className = 'portfolio-row-even' + (rooms.length === 3 ? ' is-three' : rooms.length === 1 ? ' is-one' : '');
+    rooms.forEach((room, i) => row.append(createRoomTile(room, i, 'portfolio-tile-card')));
+    rows.push(row);
+  } else {
+    const topRow = document.createElement('div');
+    topRow.className = 'portfolio-row-top';
+    topRow.append(createRoomTile(rooms[0], 0, 'portfolio-tile-hero'));
+    topRow.append(createRoomTile(rooms[1], 1, 'portfolio-tile-tall'));
+    rows.push(topRow);
+    const rest = rooms.slice(2);
+    const bottomRow = document.createElement('div');
+    bottomRow.className = 'portfolio-row-bottom' + (rest.length >= 3 ? ' is-three' : rest.length === 1 ? ' is-single' : '');
+    rest.forEach((room, i) => bottomRow.append(createRoomTile(room, i + 2, 'portfolio-tile-card')));
+    rows.push(bottomRow);
   }
-  portfolioRowBottom.classList.toggle('is-single', rooms.length === 3);
-}
-
-for (const [index, tile] of portfolioTiles.entries()) {
-  const prevBtn = tile.querySelector('.tile-prev');
-  const nextBtn = tile.querySelector('.tile-next');
-  if (prevBtn) prevBtn.addEventListener('click', event => {
-    event.stopPropagation();
-    renderRoomSlide(index, roomSlideIndices[index] - 1);
-  });
-  if (nextBtn) nextBtn.addEventListener('click', event => {
-    event.stopPropagation();
-    renderRoomSlide(index, roomSlideIndices[index] + 1);
-  });
-  let tileSwipeX;
-  let tileSwipeY;
-  const photoBtn = tile.querySelector('[data-photo]');
-  photoBtn.addEventListener('touchstart', event => {
-    tileSwipeX = event.touches[0].clientX;
-    tileSwipeY = event.touches[0].clientY;
-  }, {passive: true});
-  photoBtn.addEventListener('touchend', event => {
-    if (tileSwipeX === undefined) return;
-    const dx = event.changedTouches[0].clientX - tileSwipeX;
-    const dy = event.changedTouches[0].clientY - tileSwipeY;
-    tileSwipeX = tileSwipeY = undefined;
-    const room = portfolioProjects[portfolioProject].rooms[index];
-    if (room && room.photos.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      renderRoomSlide(index, roomSlideIndices[index] + (dx > 0 ? -1 : 1));
-    }
-  }, {passive: true});
+  portfolioGrid.replaceChildren(...rows);
 }
 
 for (const tab of portfolioTabButtons) {
@@ -518,24 +616,10 @@ for (const item of reportStages) {
 reportSwitch.hidden = false;
 
 for (const button of all('[data-photo]')) {
+  if (button.closest('#portfolio-grid')) continue;
   button.addEventListener('click', () => {
-    const tile = button.closest('.portfolio-tile');
-    if (tile) {
-      const tileIdx = portfolioTiles.indexOf(tile);
-      const rooms = portfolioProjects[portfolioProject].rooms;
-      galleryItems = [];
-      let startIdx = 0;
-      rooms.forEach((room, rIdx) => {
-        room.photos.slice(0, 3).forEach((photo, pIdx) => {
-          if (rIdx === tileIdx && pIdx === roomSlideIndices[tileIdx]) startIdx = galleryItems.length;
-          galleryItems.push(photo);
-        });
-      });
-      imageIndex = startIdx;
-    } else {
-      galleryItems = Array.from(button.closest('article, section').querySelectorAll('[data-photo]'));
-      imageIndex = galleryItems.indexOf(button);
-    }
+    galleryItems = Array.from(button.closest('article, section').querySelectorAll('[data-photo]'));
+    imageIndex = galleryItems.indexOf(button);
     touchStart = undefined;
     showPhoto();
     openDialog(viewer);
