@@ -156,9 +156,9 @@ viewer.addEventListener('click', event => {
 
 const portfolioProjects = [
   {
-    title: 'Квартира у моря',
-    tag: 'Под ключ',
-    summary: '86 м² площадь · 7 месяцев срок · Дистанционный контроль',
+    title: 'ЖК «Приморский Парк Хаус»',
+    tag: 'Ялта · Под ключ',
+    summary: '80 м² · Срок 8 месяцев · Отделка и комплектация',
     photos: [
       {file: 'living-room.jpg', label: 'Гостиная с видом на море', details: '#project-1'},
       {file: 'bathroom.jpg', label: 'Ванная в серых тонах', details: '#project-3'},
@@ -167,30 +167,32 @@ const portfolioProjects = [
     ]
   },
   {
-    title: 'Загородный дом',
-    tag: 'Пример',
-    summary: 'Кухня, камин, лестница и ванная · пример оформления портфолио',
+    title: 'ЖК «Доброгород»',
+    tag: 'Севастополь',
+    summary: 'Срок 6 месяцев · Комплексная отделка и инженерия',
     photos: [
-      {file: 'portfolio-sample-2-kitchen.jpg', label: 'Кухня'},
-      {file: 'portfolio-sample-2-fireplace.jpg', label: 'Отделка камина'},
-      {file: 'portfolio-sample-2-stairs.jpg', label: 'Лестница'},
-      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная комната'}
+      {file: 'portfolio-sample-3-kitchen.jpg', label: 'Кухня с керамогранитом под мрамор'},
+      {file: 'portfolio-sample-3-hallway.jpg', label: 'Прихожая с реечной перегородкой'},
+      {file: 'dobrogorod-shower.jpg', label: 'Душевая со стеклянной кабиной'},
+      {file: 'dobrogorod-mirror.jpg', label: 'Умывальник с овальным зеркалом'}
     ]
   },
   {
-    title: 'Квартира после отделки',
-    tag: 'Пример',
-    summary: 'Кухня-гостиная, прихожая, ванная и кухня · пример оформления портфолио',
+    title: 'Частный дом, Севастополь',
+    tag: 'Дом · 120 м²',
+    summary: '120 м² · Срок 12 месяцев · Полный цикл работ',
     photos: [
-      {file: 'portfolio-sample-3-living-room.jpg', label: 'Кухня-гостиная'},
-      {file: 'portfolio-sample-3-hallway.jpg', label: 'Прихожая'},
-      {file: 'portfolio-sample-3-bathroom.jpg', label: 'Ванная комната'},
-      {file: 'portfolio-sample-3-kitchen.jpg', label: 'Кухня'}
+      {file: 'portfolio-sample-2-kitchen.jpg', label: 'Кухня с деревянным потолком и балками'},
+      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная со стеклянной душевой'},
+      {file: 'portfolio-sample-2-stairs.jpg', label: 'Лестница из керамогранита под дерево'},
+      {file: 'house-window.jpg', label: 'Окно со скрытой подсветкой штор'}
     ]
   }
 ];
 const portfolioTiles = all('.portfolio-tile');
 const portfolioControls = $('.portfolio-controls');
+const portfolioTabs = $('.portfolio-tabs');
+const portfolioTabButtons = all('.portfolio-tabs button');
 const portfolioPrev = $('#portfolio-prev');
 const portfolioNext = $('#portfolio-next');
 const portfolioCount = $('#portfolio-count');
@@ -201,14 +203,19 @@ function formatCounter(index, total) {
   return String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
 }
 
-function showPortfolioProject(offset) {
+function showPortfolioProject(targetIndex, absolute = false) {
   const count = portfolioProjects.length;
-  portfolioProject = (portfolioProject + offset + count) % count;
+  portfolioProject = absolute
+    ? ((targetIndex % count) + count) % count
+    : (portfolioProject + targetIndex + count) % count;
   const {title, tag, summary, photos} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
   portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
   portfolioCount.textContent = formatCounter(portfolioProject, count);
+  for (const tab of portfolioTabButtons) {
+    tab.setAttribute('aria-selected', String(Number(tab.dataset.project) === portfolioProject));
+  }
   for (const [index, tile] of portfolioTiles.entries()) {
     const {file, label, details} = photos[index];
     const image = tile.querySelector('img');
@@ -222,6 +229,9 @@ function showPortfolioProject(offset) {
   }
 }
 
+for (const tab of portfolioTabButtons) {
+  tab.addEventListener('click', () => showPortfolioProject(Number(tab.dataset.project), true));
+}
 portfolioPrev.addEventListener('click', () => showPortfolioProject(-1));
 portfolioNext.addEventListener('click', () => showPortfolioProject(1));
 portfolioControls.addEventListener('keydown', event => {
@@ -230,7 +240,7 @@ portfolioControls.addEventListener('keydown', event => {
     showPortfolioProject(event.key === 'ArrowLeft' ? -1 : 1);
   }
 });
-portfolioControls.hidden = false;
+portfolioControls.hidden = portfolioTabs.hidden = false;
 
 function showPhoto(change = 0) {
   imageIndex = (imageIndex + change + galleryItems.length) % galleryItems.length;

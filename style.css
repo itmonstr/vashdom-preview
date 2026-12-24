@@ -83,7 +83,32 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  margin-bottom: clamp(20px, 2.4vw, 30px);
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+.portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+.portfolio-tabs button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.portfolio-tabs button:hover {
+  border-color: var(--orange);
+}
+.portfolio-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
 }
 .portfolio-controls {
   display: flex;
@@ -883,7 +908,10 @@ section h2 { margin: 0; font-size: clamp(34px, 4vw, 60px); line-height: 1.1; }
 section { padding-block: clamp(56px, 6.1vw, 94px); }
 .case .detail-heading { margin: 0; font-weight: 600; letter-spacing: -.025em; }
 @media (max-width: 760px) {
-  .portfolio-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .portfolio-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .portfolio-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-bottom: 14px; padding-bottom: 2px; }
+  .portfolio-tabs::-webkit-scrollbar { display: none; }
+  .portfolio-tabs button { min-height: 40px; padding: 0 14px; font-size: 13px; flex: none; }
   .portfolio-controls { width: 100%; justify-content: flex-end; }
   #portfolio-count { margin-right: auto; font-size: 15px; }
   .portfolio-arrow { width: 42px; height: 42px; font-size: 20px; }
