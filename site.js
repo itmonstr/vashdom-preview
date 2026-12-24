@@ -252,9 +252,10 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Прихожая',
+        name: 'Прихожая и коридор',
         photos: [
-          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой', pos: 'center 72%'}
+          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой', pos: 'center 72%'},
+          {file: 'dobrogorod-door.jpg', alt: 'Коридор: 3D-панели и белые двери с чёрной фурнитурой', pos: 'center 38%'}
         ]
       },
       {
@@ -263,13 +264,6 @@ const portfolioProjects = [
           {file: 'dobrogorod-mirror.jpg', alt: 'Умывальник с овальным зеркалом и бра'},
           {file: 'dobrogorod-shower.jpg', alt: 'Душевая со стеклянной кабиной'},
           {file: 'dobrogorod-tray.jpg', alt: 'Устройство душевого поддона с СВП'}
-        ]
-      },
-      {
-        name: 'Отделка и двери',
-        photos: [
-          {file: 'dobrogorod-door.jpg', alt: 'Монтаж дверей и отделка коридора'},
-          {file: 'dobrogorod-tiles.jpg', alt: 'Укладка керамогранита в санузле'}
         ]
       }
     ]
