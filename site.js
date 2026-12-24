@@ -282,12 +282,12 @@ const portfolioProjects = [
       {
         name: 'Кухня-гостиная',
         photos: [
-          {file: 'portfolio-sample-2-kitchen.jpg', alt: 'Кухня с деревянным потолком и балками'},
-          {file: 'portfolio-sample-3-living-room.jpg', alt: 'Общий вид кухни-гостиной с барной стойкой'}
+          {file: 'portfolio-sample-3-living-room.jpg', alt: 'Общий вид кухни-гостиной с барной стойкой'},
+          {file: 'portfolio-sample-2-kitchen.jpg', alt: 'Кухня с деревянным потолком и балками'}
         ]
       },
       {
-        name: 'Ванные комнаты',
+        name: 'Ванная комната',
         photos: [
           {file: 'portfolio-sample-2-bathroom.jpg', alt: 'Ванная со стеклянной душевой'},
           {file: 'house-shower.jpg', alt: 'Душевая зона с керамогранитом'},
@@ -295,7 +295,7 @@ const portfolioProjects = [
         ]
       },
       {
-        name: 'Лестницы',
+        name: 'Отделка лестницы',
         photos: [
           {file: 'portfolio-sample-2-stairs.jpg', alt: 'Лестница из керамогранита под дерево'},
           {file: 'house-stairs-dark.jpg', alt: 'Лестница на второй этаж в тёмном тоне'}
