@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1"><meta name="robots" content="noindex"><title>Ваш дом 2.0 · Ремонт квартир и домов под ключ</title>
 <link rel="preload" href="assets/hero-interior.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=21">
-<script src="site.js?v=12" defer></script></head>
+<link rel="stylesheet" href="style.css?v=22">
+<script src="site.js?v=13" defer></script></head>
 <body><main id="home"><header class="hero">
 <div class="between bar"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a>
 <nav aria-label="Разделы сайта" id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
@@ -16,7 +16,7 @@
   <div class="portfolio-head">
     <h2>Реализованные проекты</h2>
     <div class="portfolio-controls" hidden>
-      <span id="portfolio-count" aria-live="polite">01 / 03</span>
+      <span id="portfolio-count" aria-live="polite">01 / 04</span>
       <button type="button" class="portfolio-arrow" id="portfolio-prev" aria-controls="portfolio-grid" aria-label="Предыдущий проект">←</button>
       <button type="button" class="portfolio-arrow is-next" id="portfolio-next" aria-controls="portfolio-grid" aria-label="Следующий проект">→</button>
     </div>
@@ -25,6 +25,7 @@
     <button type="button" role="tab" data-project="0" aria-selected="true">Ялта · ЖК «Приморский Парк Хаус»</button>
     <button type="button" role="tab" data-project="1" aria-selected="false">Севастополь · ЖК «Доброгород»</button>
     <button type="button" role="tab" data-project="2" aria-selected="false">Севастополь · Частный дом 120 м²</button>
+    <button type="button" role="tab" data-project="3" aria-selected="false">Гурзуф · ЖК «Море Ялта»</button>
   </div>
   <div class="portfolio-summary-bar" aria-live="polite" aria-atomic="true">
     <div class="portfolio-bar-title">
@@ -37,40 +38,64 @@
   <div id="portfolio-grid" class="portfolio-showcase" aria-labelledby="portfolio-title">
     <div class="portfolio-row-top">
       <figure class="portfolio-tile portfolio-tile-hero">
-        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Гостиная с видом на море">
+        <div class="tile-carousel" hidden>
+          <button type="button" class="tile-nav tile-prev" aria-label="Предыдущее фото комнаты">‹</button>
+          <span class="tile-counter" aria-live="polite">1 / 2</span>
+          <button type="button" class="tile-nav tile-next" aria-label="Следующее фото комнаты">›</button>
+        </div>
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Гостиная и кухня">
           <img loading="lazy" decoding="async" src="assets/living-room.jpg" alt="Гостиная с видом на море" draggable="false">
         </button>
         <figcaption class="portfolio-overlay">
-          <h4 class="portfolio-pill">Гостиная с видом на море</h4>
+          <h4 class="portfolio-pill">Гостиная и кухня</h4>
           <a href="#project-1" class="portfolio-pill portfolio-pill-link">Детали <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>
       <figure class="portfolio-tile portfolio-tile-tall">
-        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная в серых тонах">
+        <div class="tile-carousel" hidden>
+          <button type="button" class="tile-nav tile-prev" aria-label="Предыдущее фото комнаты">‹</button>
+          <span class="tile-counter" aria-live="polite">1 / 3</span>
+          <button type="button" class="tile-nav tile-next" aria-label="Следующее фото комнаты">›</button>
+        </div>
+        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Ванная">
           <img loading="lazy" decoding="async" src="assets/bathroom.jpg" alt="Ванная в серых тонах" draggable="false">
         </button>
         <figcaption class="portfolio-overlay">
-          <h4 class="portfolio-pill">Ванная в серых тонах</h4>
+          <h4 class="portfolio-pill">Ванная</h4>
           <a href="#project-3" class="portfolio-pill portfolio-pill-link">Детали <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>
     </div>
-    <div class="portfolio-row-bottom">
+    <div class="portfolio-row-bottom" id="portfolio-row-bottom">
       <figure class="portfolio-tile portfolio-tile-card">
-        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Спальня с фреской">
-          <img loading="lazy" decoding="async" src="assets/bedroom.jpg" alt="Спальня с фреской" draggable="false">
-        </button>
+        <div class="tile-media">
+          <div class="tile-carousel" hidden>
+            <button type="button" class="tile-nav tile-prev" aria-label="Предыдущее фото комнаты">‹</button>
+            <span class="tile-counter" aria-live="polite">1 / 2</span>
+            <button type="button" class="tile-nav tile-next" aria-label="Следующее фото комнаты">›</button>
+          </div>
+          <button type="button" class="photo" data-photo aria-label="Увеличить фото: Спальня">
+            <img loading="lazy" decoding="async" src="assets/bedroom.jpg" alt="Спальня с фреской" draggable="false">
+          </button>
+        </div>
         <figcaption class="portfolio-caption">
-          <h4>Спальня с фреской</h4>
+          <h4>Спальня</h4>
           <a href="#project-2" class="link">Детали <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>
       <figure class="portfolio-tile portfolio-tile-card">
-        <button type="button" class="photo" data-photo aria-label="Увеличить фото: Детская со встроенной мебелью">
-          <img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Детская со встроенной мебелью" draggable="false">
-        </button>
+        <div class="tile-media">
+          <div class="tile-carousel" hidden>
+            <button type="button" class="tile-nav tile-prev" aria-label="Предыдущее фото комнаты">‹</button>
+            <span class="tile-counter" aria-live="polite">1 / 2</span>
+            <button type="button" class="tile-nav tile-next" aria-label="Следующее фото комнаты">›</button>
+          </div>
+          <button type="button" class="photo" data-photo aria-label="Увеличить фото: Детская и прихожая">
+            <img loading="lazy" decoding="async" src="assets/kids-room.jpg" alt="Детская со встроенной мебелью" draggable="false">
+          </button>
+        </div>
         <figcaption class="portfolio-caption">
-          <h4>Детская со встроенной мебелью</h4>
+          <h4>Детская и прихожая</h4>
           <a href="#project-4" class="link">Детали <span aria-hidden="true">→</span></a>
         </figcaption>
       </figure>

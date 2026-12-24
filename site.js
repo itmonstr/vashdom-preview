@@ -159,37 +159,139 @@ const portfolioProjects = [
     title: 'ЖК «Приморский Парк Хаус»',
     tag: 'Ялта · Под ключ',
     summary: '80 м² · Срок 8 месяцев · Отделка и комплектация',
-    photos: [
-      {file: 'living-room.jpg', label: 'Гостиная с видом на море', details: '#project-1'},
-      {file: 'bathroom.jpg', label: 'Ванная в серых тонах', details: '#project-3'},
-      {file: 'bedroom.jpg', label: 'Спальня с фреской', details: '#project-2'},
-      {file: 'kids-room.jpg', label: 'Детская со встроенной мебелью', details: '#project-4'}
+    rooms: [
+      {
+        name: 'Гостиная и кухня',
+        details: '#project-1',
+        photos: [
+          {file: 'living-room.jpg', alt: 'Гостиная с видом на море'},
+          {file: 'sea-apartment-kitchen.jpg', alt: 'Кухня со встроенной техникой'}
+        ]
+      },
+      {
+        name: 'Ванная',
+        details: '#project-3',
+        photos: [
+          {file: 'bathroom.jpg', alt: 'Ванная в серых тонах'},
+          {file: 'bathroom-finish.jpg', alt: 'Ванная — керамогранит и сантехника'},
+          {file: 'bathroom-progress.jpg', alt: 'Ванная на этапе отделки'}
+        ]
+      },
+      {
+        name: 'Спальня',
+        details: '#project-2',
+        photos: [
+          {file: 'bedroom.jpg', alt: 'Спальня с фреской'},
+          {file: 'bedroom-furniture.jpg', alt: 'Спальня с отделкой панелями'}
+        ]
+      },
+      {
+        name: 'Детская и прихожая',
+        details: '#project-4',
+        photos: [
+          {file: 'kids-room.jpg', alt: 'Детская со встроенной мебелью'},
+          {file: 'hallway.jpg', alt: 'Прихожая с линейной подсветкой'}
+        ]
+      }
     ]
   },
   {
     title: 'ЖК «Доброгород»',
     tag: 'Севастополь',
     summary: 'Срок 6 месяцев · Комплексная отделка и инженерия',
-    photos: [
-      {file: 'portfolio-sample-3-kitchen.jpg', label: 'Кухня с керамогранитом под мрамор'},
-      {file: 'portfolio-sample-3-hallway.jpg', label: 'Прихожая с реечной перегородкой'},
-      {file: 'dobrogorod-shower.jpg', label: 'Душевая со стеклянной кабиной'},
-      {file: 'dobrogorod-mirror.jpg', label: 'Умывальник с овальным зеркалом'}
+    rooms: [
+      {
+        name: 'Кухня',
+        photos: [
+          {file: 'portfolio-sample-3-kitchen.jpg', alt: 'Кухня с керамогранитом под мрамор'}
+        ]
+      },
+      {
+        name: 'Ванная и душевая',
+        photos: [
+          {file: 'dobrogorod-shower.jpg', alt: 'Душевая со стеклянной кабиной'},
+          {file: 'dobrogorod-mirror.jpg', alt: 'Умывальник с овальным зеркалом и бра'},
+          {file: 'dobrogorod-tray.jpg', alt: 'Устройство душевого поддона с СВП'}
+        ]
+      },
+      {
+        name: 'Прихожая',
+        photos: [
+          {file: 'portfolio-sample-3-hallway.jpg', alt: 'Прихожая с реечной перегородкой'}
+        ]
+      },
+      {
+        name: 'Отделка и двери',
+        photos: [
+          {file: 'dobrogorod-door.jpg', alt: 'Монтаж дверей и отделка коридора'},
+          {file: 'dobrogorod-tiles.jpg', alt: 'Укладка керамогранита в санузле'}
+        ]
+      }
     ]
   },
   {
     title: 'Частный дом, Севастополь',
     tag: 'Дом · 120 м²',
     summary: '120 м² · Срок 12 месяцев · Полный цикл работ',
-    photos: [
-      {file: 'portfolio-sample-2-kitchen.jpg', label: 'Кухня с деревянным потолком и балками'},
-      {file: 'portfolio-sample-2-bathroom.jpg', label: 'Ванная со стеклянной душевой'},
-      {file: 'portfolio-sample-2-stairs.jpg', label: 'Лестница из керамогранита под дерево'},
-      {file: 'house-window.jpg', label: 'Окно со скрытой подсветкой штор'}
+    rooms: [
+      {
+        name: 'Кухня',
+        photos: [
+          {file: 'portfolio-sample-2-kitchen.jpg', alt: 'Кухня с деревянным потолком и балками'}
+        ]
+      },
+      {
+        name: 'Ванные комнаты',
+        photos: [
+          {file: 'portfolio-sample-2-bathroom.jpg', alt: 'Ванная со стеклянной душевой'},
+          {file: 'house-shower.jpg', alt: 'Душевая зона с керамогранитом'},
+          {file: 'house-bath-white.jpg', alt: 'Второй санузел с белой плиткой'}
+        ]
+      },
+      {
+        name: 'Лестницы',
+        photos: [
+          {file: 'portfolio-sample-2-stairs.jpg', alt: 'Лестница из керамогранита под дерево'},
+          {file: 'house-stairs-dark.jpg', alt: 'Лестница на второй этаж в тёмном тоне'}
+        ]
+      },
+      {
+        name: 'Комнаты и отделка',
+        photos: [
+          {file: 'house-window.jpg', alt: 'Окно со скрытой подсветкой ниши штор'},
+          {file: 'house-waterproof.jpg', alt: 'Гидроизоляция санузла перед укладкой'}
+        ]
+      }
+    ]
+  },
+  {
+    title: 'ЖК «Море Ялта»',
+    tag: 'Гурзуф · 4 мес',
+    summary: 'Срок 4 месяца · Этап отделки и подготовки',
+    rooms: [
+      {
+        name: 'Акцентная стена из гальки',
+        photos: [
+          {file: 'gurzuf-pebble-wall.jpg', alt: 'Декоративная стена из гальки в комнате'}
+        ]
+      },
+      {
+        name: 'Окно и отопление',
+        photos: [
+          {file: 'gurzuf-sill.jpg', alt: 'Подоконник и выводы отопления'}
+        ]
+      },
+      {
+        name: 'Лоджия',
+        photos: [
+          {file: 'gurzuf-loggia.jpg', alt: 'Подготовка и защита остекления лоджии'}
+        ]
+      }
     ]
   }
 ];
 const portfolioTiles = all('.portfolio-tile');
+const portfolioRowBottom = $('#portfolio-row-bottom');
 const portfolioControls = $('.portfolio-controls');
 const portfolioTabs = $('.portfolio-tabs');
 const portfolioTabButtons = all('.portfolio-tabs button');
@@ -198,9 +300,29 @@ const portfolioNext = $('#portfolio-next');
 const portfolioCount = $('#portfolio-count');
 const portfolioTag = $('#portfolio-tag');
 let portfolioProject = 0;
+let roomSlideIndices = [0, 0, 0, 0];
 
 function formatCounter(index, total) {
   return String(index + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+}
+
+function renderRoomSlide(tileIndex, slideIndex) {
+  const room = portfolioProjects[portfolioProject].rooms[tileIndex];
+  const tile = portfolioTiles[tileIndex];
+  if (!room || !tile) return;
+  const total = Math.min(room.photos.length, 3);
+  const idx = ((slideIndex % total) + total) % total;
+  roomSlideIndices[tileIndex] = idx;
+  const {file, alt} = room.photos[idx];
+  const image = tile.querySelector('img');
+  image.src = 'assets/' + file;
+  image.alt = alt;
+  tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + alt);
+  const carousel = tile.querySelector('.tile-carousel');
+  if (carousel) {
+    carousel.hidden = total < 2;
+    carousel.querySelector('.tile-counter').textContent = (idx + 1) + ' / ' + total;
+  }
 }
 
 function showPortfolioProject(targetIndex, absolute = false) {
@@ -208,7 +330,7 @@ function showPortfolioProject(targetIndex, absolute = false) {
   portfolioProject = absolute
     ? ((targetIndex % count) + count) % count
     : (portfolioProject + targetIndex + count) % count;
-  const {title, tag, summary, photos} = portfolioProjects[portfolioProject];
+  const {title, tag, summary, rooms} = portfolioProjects[portfolioProject];
   $('#portfolio-title').textContent = title;
   portfolioTag.textContent = tag;
   $('#portfolio-summary').textContent = summary;
@@ -216,17 +338,48 @@ function showPortfolioProject(targetIndex, absolute = false) {
   for (const tab of portfolioTabButtons) {
     tab.setAttribute('aria-selected', String(Number(tab.dataset.project) === portfolioProject));
   }
+  roomSlideIndices = [0, 0, 0, 0];
   for (const [index, tile] of portfolioTiles.entries()) {
-    const {file, label, details} = photos[index];
-    const image = tile.querySelector('img');
-    image.src = 'assets/' + file;
-    image.alt = label;
-    tile.querySelector('[data-photo]').setAttribute('aria-label', 'Увеличить фото: ' + label);
-    tile.querySelector('h4').textContent = label;
+    const room = rooms[index];
+    tile.hidden = !room;
+    if (!room) continue;
+    tile.querySelector('h4').textContent = room.name;
     const link = tile.querySelector('a');
-    link.hidden = !details;
-    if (details) link.href = details;
+    link.hidden = !room.details;
+    if (room.details) link.href = room.details;
+    renderRoomSlide(index, 0);
   }
+  portfolioRowBottom.classList.toggle('is-single', rooms.length === 3);
+}
+
+for (const [index, tile] of portfolioTiles.entries()) {
+  const prevBtn = tile.querySelector('.tile-prev');
+  const nextBtn = tile.querySelector('.tile-next');
+  if (prevBtn) prevBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    renderRoomSlide(index, roomSlideIndices[index] - 1);
+  });
+  if (nextBtn) nextBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    renderRoomSlide(index, roomSlideIndices[index] + 1);
+  });
+  let tileSwipeX;
+  let tileSwipeY;
+  const photoBtn = tile.querySelector('[data-photo]');
+  photoBtn.addEventListener('touchstart', event => {
+    tileSwipeX = event.touches[0].clientX;
+    tileSwipeY = event.touches[0].clientY;
+  }, {passive: true});
+  photoBtn.addEventListener('touchend', event => {
+    if (tileSwipeX === undefined) return;
+    const dx = event.changedTouches[0].clientX - tileSwipeX;
+    const dy = event.changedTouches[0].clientY - tileSwipeY;
+    tileSwipeX = tileSwipeY = undefined;
+    const room = portfolioProjects[portfolioProject].rooms[index];
+    if (room && room.photos.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      renderRoomSlide(index, roomSlideIndices[index] + (dx > 0 ? -1 : 1));
+    }
+  }, {passive: true});
 }
 
 for (const tab of portfolioTabButtons) {
@@ -241,16 +394,27 @@ portfolioControls.addEventListener('keydown', event => {
   }
 });
 portfolioControls.hidden = portfolioTabs.hidden = false;
+showPortfolioProject(0, true);
 
 function showPhoto(change = 0) {
   imageIndex = (imageIndex + change + galleryItems.length) % galleryItems.length;
-  const button = galleryItems[imageIndex];
-  const img = button.querySelector('img').cloneNode();
-  img.removeAttribute('style');
+  const item = galleryItems[imageIndex];
+  const frame = $('#image');
+  let img;
+  let crop = [0, 0, 0];
+  if (item instanceof Element) {
+    img = item.querySelector('img').cloneNode();
+    img.removeAttribute('style');
+    crop = (item.dataset.crop || '0,0,0').split(',').map(Number);
+  } else {
+    img = document.createElement('img');
+    img.src = 'assets/' + item.file;
+    img.alt = item.alt;
+    img.draggable = false;
+  }
   img.loading = 'eager';
 
-  const [x, y, width] = (button.dataset.crop || '0,0,0').split(',').map(Number);
-  const frame = $('#image');
+  const [x, y, width] = crop;
   const ratio = width ? 250 / 148 : (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 3 / 4);
   frame.style.setProperty('--photo-ratio', ratio);
   if (!width) {
@@ -319,8 +483,23 @@ reportSwitch.hidden = false;
 
 for (const button of all('[data-photo]')) {
   button.addEventListener('click', () => {
-    galleryItems = Array.from(button.closest('article, section').querySelectorAll('[data-photo]'));
-    imageIndex = galleryItems.indexOf(button);
+    const tile = button.closest('.portfolio-tile');
+    if (tile) {
+      const tileIdx = portfolioTiles.indexOf(tile);
+      const rooms = portfolioProjects[portfolioProject].rooms;
+      galleryItems = [];
+      let startIdx = 0;
+      rooms.forEach((room, rIdx) => {
+        room.photos.slice(0, 3).forEach((photo, pIdx) => {
+          if (rIdx === tileIdx && pIdx === roomSlideIndices[tileIdx]) startIdx = galleryItems.length;
+          galleryItems.push(photo);
+        });
+      });
+      imageIndex = startIdx;
+    } else {
+      galleryItems = Array.from(button.closest('article, section').querySelectorAll('[data-photo]'));
+      imageIndex = galleryItems.indexOf(button);
+    }
     touchStart = undefined;
     showPhoto();
     openDialog(viewer);
