@@ -562,49 +562,6 @@ function showPhoto(change = 0) {
   $('#next').hidden = $('#prev').hidden = galleryItems.length === 1;
 }
 
-const reportSwitch = $('.report-switch');
-const reportContent = {
-  progress: {
-    rows: [
-      ['Сделали', 'Уложили керамогранит и облицевали стены'],
-      ['Дальше', 'Затрём швы и установим сантехнику'],
-      ['Нужно ваше решение', 'Выберите оттенок затирки по двум образцам']
-    ],
-    done: false
-  },
-  done: {
-    rows: [
-      ['Сделали', 'Затёрли швы и установили чистовую сантехнику'],
-      ['Проверили', 'Свет, примыкания, герметизацию и работу сантехники'],
-      ['Итог этапа', 'Ванная готова по проекту и принята дистанционно']
-    ],
-    done: true
-  }
-};
-const reportStages = Array.from(reportSwitch.querySelectorAll('button'), control => ({
-  control,
-  stage: control.dataset.stage,
-  photo: document.getElementById(control.getAttribute('aria-controls'))
-}));
-const reportHighlight = $('#report-highlight');
-for (const item of reportStages) {
-  item.control.addEventListener('click', () => {
-    for (const {control, photo} of reportStages) {
-      control.setAttribute('aria-pressed', String(control === item.control));
-      photo.hidden = photo !== item.photo;
-    }
-    const data = reportContent[item.stage];
-    if (data) {
-      data.rows.forEach(([label, value], i) => {
-        $('#report-label-' + (i + 1)).textContent = label;
-        $('#report-value-' + (i + 1)).textContent = value;
-      });
-      reportHighlight.classList.toggle('is-done', data.done);
-    }
-  });
-}
-reportSwitch.hidden = false;
-
 for (const button of all('[data-photo]')) {
   if (button.closest('#portfolio-grid')) continue;
   button.addEventListener('click', () => {

@@ -433,13 +433,12 @@ main {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   gap: clamp(28px, 4vw, 52px);
-  align-items: start;
+  align-items: center;
   max-width: 1160px;
   margin-inline: auto;
 }
 .remote-info {
   min-width: 0;
-  padding-top: 6px;
 }
 .remote-info h2 {
   font-size: clamp(34px, 3vw, 46px);
@@ -464,126 +463,28 @@ main {
   line-height: 1.35;
   color: var(--ink);
 }
-.report-card {
-  background: var(--ink);
-  color: white;
-  border-radius: 28px;
-  padding: clamp(18px, 2vw, 26px);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.remote-visual {
   min-width: 0;
 }
-.report-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-}
-.report-card-head small {
-  color: var(--orange);
-  font-weight: 700;
-}
-.report-card-head h3 {
-  margin-top: 6px;
-  color: white;
-  font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: 700;
-  letter-spacing: -.03em;
-}
-.report-switch {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: #2b2b28;
-  border: 1px solid #3f3f3a;
-  color: #d0cfc8;
-  font-size: 15px;
-  font-weight: 600;
-}
-.report-switch button {
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.report-switch button[aria-pressed="true"] {
-  background: var(--orange);
-  color: var(--ink);
-  font-weight: 700;
-}
-.report-stage-media {
-  position: relative;
-}
-.report-stage-img {
+.remote-photo {
   width: 100%;
-  height: clamp(245px, 27vw, 300px);
-  border-radius: 18px;
-  background: #2b2b28;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  background: #e6e3dc;
 }
-.report-stage-img img {
+.remote-photo img {
   position: absolute;
   inset: 0;
-  object-position: center 59%;
+  object-position: center;
 }
-.report-stage-img::after {
+.remote-photo::after {
   opacity: 1;
   transform: none;
-  top: 14px;
-  right: 14px;
-}
-.report-rows {
-  margin: 0;
-  display: grid;
-}
-.report-rows > div {
-  display: grid;
-  grid-template-columns: minmax(150px, 34%) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px 16px;
-  padding: 10px 4px;
-  border-top: 1px solid #30302c;
-}
-.report-rows > div:first-child {
-  border-top: none;
-  padding-top: 2px;
-}
-.report-rows dt {
-  font-size: clamp(14px, 1.15vw, 16px);
-  font-weight: 700;
-  color: white;
-}
-.report-rows dd {
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.4;
-  color: #d6d5cf;
-}
-.report-rows .report-highlight {
-  margin-top: 5px;
-  padding: 12px 14px;
-  border-top: none;
-  border-radius: 14px;
-  background: #3f2816;
-  border: 1px solid #6b4120;
-}
-.report-rows .report-highlight dt {
-  color: var(--orange);
-}
-.report-rows .report-highlight dd {
-  color: white;
-}
-.report-rows .report-highlight.is-done {
-  background: #223225;
-  border-color: #3a5c41;
-}
-.report-rows .report-highlight.is-done dt {
-  color: #8ee09e;
+  top: 16px;
+  right: 16px;
 }
 @media (max-width: 940px) {
   .remote-grid { grid-template-columns: 1fr; gap: 22px; max-width: 660px; }
-  .remote-info { padding-top: 0; }
 }
 .hero { border-radius: var(--round); }
 #projects .intro p { display: block; }
@@ -1079,12 +980,8 @@ section { padding-block: clamp(56px, 6.1vw, 94px); }
   .remote-info p { margin-top: 12px; font-size: 15px; }
   .remote-list { margin-top: 18px; }
   .remote-list li { padding: 12px 0; font-size: 15px; }
-  .report-card { padding: 18px; border-radius: 22px; gap: 12px; }
-  .report-card-head h3 { font-size: 24px; }
-  .report-switch button { min-height: 38px; padding: 0 16px; font-size: 14px; }
-  .report-stage-img { height: clamp(188px, 56vw, 260px); border-radius: 16px; }
-  .report-rows > div { grid-template-columns: 1fr; gap: 4px; padding: 8px 2px; }
-  .report-rows .report-highlight { padding: 10px 12px; }
+  .remote-photo { border-radius: 20px; }
+  .remote-photo::after { top: 12px; right: 12px; width: 32px; height: 32px; font-size: 20px; }
   .team-chips { margin-top: 16px; }
   .team-chips span { font-size: 13px; padding: 7px 12px; }
   .reviews-grid { grid-template-columns: 1fr; }
