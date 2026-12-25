@@ -72,7 +72,7 @@ const navSections = navLinks
 
 function updateStickyNav() {
   if (!bar || !barSlot) return;
-  const stuck = !mobileNav.matches && !main.hidden && barSlot.getBoundingClientRect().bottom <= 0;
+  const stuck = !main.hidden && barSlot.getBoundingClientRect().bottom <= 0;
   bar.classList.toggle('is-stuck', stuck);
   if (!stuck) {
     for (const {link} of navSections) link.classList.remove('is-active');
