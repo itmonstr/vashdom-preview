@@ -3,14 +3,17 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const main = $('#home');
+const hero = $('.hero');
+const barSlot = $('.bar-slot');
+const bar = $('.bar');
 const nav = $('#nav');
+const navLinks = all('#nav a[href^="#"]');
 const menu = $('#menu');
 const contact = $('#contact');
 const floatingContact = $('#contact-float');
 const floatingContactBtn = $('#contact-float-btn');
 const contactMenu = $('#contact-menu');
 const copyStatus = $('#copy-status');
-const headerContact = $('.bar .tiny');
 const projects = all('main > section, article');
 const viewer = $('#viewer');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,7 +38,10 @@ function toggleMenu(open) {
 }
 
 menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
-mobileNav.addEventListener('change', () => toggleMenu(false));
+mobileNav.addEventListener('change', () => {
+  toggleMenu(false);
+  updateStickyNav();
+});
 function toggleContactMenu(open) {
   contactMenu.hidden = !open;
   floatingContactBtn.setAttribute('aria-expanded', String(open));
@@ -53,22 +59,54 @@ function onScreen(element) {
 }
 
 function updateFloatingContact() {
-  const hidden = onScreen(headerContact) || onScreen(contact);
+  const hidden = onScreen(hero) || onScreen(contact);
   if (floatingContact.hidden !== hidden) {
     floatingContact.hidden = hidden;
     if (hidden) toggleContactMenu(false);
   }
 }
 
+const navSections = navLinks
+  .map(link => ({link, section: $(link.getAttribute('href'))}))
+  .filter(item => item.section);
+
+function updateStickyNav() {
+  if (!bar || !barSlot) return;
+  const stuck = !mobileNav.matches && !main.hidden && barSlot.getBoundingClientRect().bottom <= 0;
+  bar.classList.toggle('is-stuck', stuck);
+  if (!stuck) {
+    for (const {link} of navSections) link.classList.remove('is-active');
+    return;
+  }
+  const probe = window.innerHeight * 0.28;
+  let active = null;
+  for (const item of navSections) {
+    const rect = item.section.getBoundingClientRect();
+    if (rect.top <= probe && rect.bottom > 80) active = item.link;
+  }
+  for (const {link} of navSections) link.classList.toggle('is-active', link === active);
+}
+
+let scrollTick = false;
+window.addEventListener('scroll', () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    scrollTick = false;
+    updateStickyNav();
+  });
+}, {passive: true});
+window.addEventListener('resize', updateStickyNav, {passive: true});
+
 let copyTimer;
 function copyPhone(button) {
   const phone = button.dataset.copyPhone || '+79785710162';
   const showDone = () => {
     const labelEl = button.querySelector('span');
-    if (button.closest('#contact-menu') && labelEl) {
+    if ((button.closest('#contact-menu') || button.closest('.site-footer')) && labelEl) {
       const original = labelEl.dataset.original || labelEl.textContent;
       labelEl.dataset.original = original;
-      labelEl.textContent = 'Номер скопирован для MAX';
+      labelEl.textContent = button.closest('.site-footer') ? 'Номер скопирован' : 'Номер скопирован для MAX';
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => { labelEl.textContent = original; }, 2200);
     } else if (copyStatus) {
@@ -89,7 +127,7 @@ for (const btn of all('[data-copy-phone]')) {
 }
 
 const visibility = new IntersectionObserver(updateFloatingContact);
-visibility.observe(headerContact);
+visibility.observe(hero);
 visibility.observe(contact);
 
 function route(focus = true, smooth = false) {
@@ -112,12 +150,14 @@ function route(focus = true, smooth = false) {
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});
   }
-  const top = isProject || target === main ? 0 : target.getBoundingClientRect().top + scrollY;
+  const navOffset = !mobileNav.matches && !isProject && target !== main ? 76 : 0;
+  const top = isProject || target === main ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - navOffset);
   if (focus || hash) {
     window.scrollTo({top, behavior: smooth && !switched && !reducedMotion.matches ? 'smooth' : 'instant'});
   }
   currentRoute = location.hash;
   updateFloatingContact();
+  updateStickyNav();
 }
 
 function handleHashLink(event) {
