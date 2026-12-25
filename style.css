@@ -406,10 +406,12 @@ main {
   align-items: flex-start;
   min-width: 0;
 }
-.portfolio-video-info .portfolio-video-kicker::before {
+.portfolio-video-info .portfolio-video-kicker::before,
+.regions .regions-kicker::before {
   display: none;
 }
-.portfolio-video-info .portfolio-video-kicker svg {
+.portfolio-video-info .portfolio-video-kicker svg,
+.regions .regions-kicker svg {
   width: 16px;
   height: 16px;
   flex: none;
