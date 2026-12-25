@@ -602,6 +602,15 @@ function showPhoto(change = 0) {
   $('#next').hidden = $('#prev').hidden = galleryItems.length === 1;
 }
 
+for (const button of all('[data-photo-file]')) {
+  button.addEventListener('click', () => {
+    galleryItems = [{file: button.dataset.photoFile, alt: button.dataset.photoAlt || ''}];
+    imageIndex = 0;
+    touchStart = undefined;
+    showPhoto();
+    openDialog(viewer);
+  });
+}
 for (const button of all('[data-photo]')) {
   if (button.closest('#portfolio-grid')) continue;
   button.addEventListener('click', () => {

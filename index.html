@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f1"><meta name="robots" content="noindex"><title>Ваш дом 2.0 · Ремонт квартир и домов под ключ</title>
 <link rel="preload" href="assets/hero-interior.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=35">
-<script src="site.js?v=27" defer></script></head>
+<link rel="stylesheet" href="style.css?v=36">
+<script src="site.js?v=28" defer></script></head>
 <body><main id="home"><header class="hero">
 <div class="bar-slot"><div class="between bar"><a href="#home" class="brand"><img class="" src="assets/logo.jpg" alt="" draggable="false">Ваш дом 2.0</a>
 <nav aria-label="Разделы сайта" id="nav"><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#team">Команда</a><a href="#steps">Этапы</a><a href="#contact">Контакты</a></nav>
@@ -192,25 +192,43 @@
   <div class="reviews-grid">
     <div class="review-card">
       <div class="review-top">
-        <span class="review-source">Отзыв на Авито</span>
+        <div class="review-brand">
+          <img class="review-avito-icon" src="assets/icons/avito.svg" alt="" width="24" height="24" draggable="false">
+          <span class="review-brand-name">Авито</span>
+          <span class="review-score" aria-label="Оценка 5 из 5"><b>5,0</b><span class="review-stars" aria-hidden="true">★★★★★</span></span>
+        </div>
         <span class="review-period">Июнь 2023 — Август 2024</span>
       </div>
       <blockquote>«На даче мы уже сменили 4 бригады, а ремонт всё никак не заканчивался. Я был в командировке, жена нашла Дмитрия — приехал, всё замерил, прислал подробную смету (что среди строителей редкость) и пообещал уложиться в конкретные сроки. Мы рискнули и нисколько не пожалели.»</blockquote>
       <p>«В итоге сделали террасу и всю наружную отделку дома, пересобрали ванную комнату с нуля, затем превратили встроенный гараж у родителей жены в гостиную, а потом сделали ремонт у нас в квартире полностью с нуля и до последнего крючка.»</p>
-      <div class="review-meta">3 объекта одному заказчику: дача, дом родителей и квартира под ключ</div>
-    </div>
-    <div class="review-side">
-      <div class="review-fact">
-        <small>ПОЧЕМУ ВОЗВРАЩАЮТСЯ</small>
-        <h3>Подробная смета и соблюдение сроков</h3>
-        <p>Большинство наших заказчиков приходят по рекомендациям или отдают нам следующие объекты — без необходимости постоянно присутствовать на стройке.</p>
-      </div>
-      <div class="review-fact is-bonus">
-        <small>БОНУС ОТ 33 М²</small>
-        <h3>Клининг и страховка — в подарок</h3>
-        <p>При полной комплексной отделке от 33 м² проводим финальный клининг и оформляем страховку объекта за наш счёт. Гарантия на работы — 2 года.</p>
+      <div class="review-meta">
+        <span>3 объекта одному заказчику: дача, дом родителей и квартира под ключ</span>
+        <button type="button" class="review-proof-btn" data-photo-file="review-avito-proof.jpg" data-photo-alt="Оригинал отзыва на Авито"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.7"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Скриншот с Авито</span></button>
       </div>
     </div>
+    <ul class="review-facts">
+      <li class="review-fact-item">
+        <svg class="review-fact-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h3>3 объекта подряд</h3>
+          <p>Один заказчик вернулся трижды: дача, дом родителей и квартира под ключ</p>
+        </div>
+      </li>
+      <li class="review-fact-item">
+        <svg class="review-fact-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><rect width="18" height="18" x="3" y="4" rx="2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h3>14 месяцев без срывов</h3>
+          <p>Вели работы последовательно с июня 2023 по август 2024 в оговорённые сроки</p>
+        </div>
+      </li>
+      <li class="review-fact-item">
+        <svg class="review-fact-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v4a2 2 0 0 0 2 2h4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h3>Подробная смета до старта</h3>
+          <p>Замер, детальный расчёт и понятный бюджет без скрытых допработ</p>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 <section id="contact"><div class="grid"><div><h2>Обсудим ваш проект?</h2><p>Выберите удобный способ: напишите нам напрямую в мессенджер или оставьте номер в форме — свяжемся и разберём вашу задачу.</p>
