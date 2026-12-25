@@ -487,7 +487,11 @@ function createProjectVideo(videoData) {
   const info = document.createElement('div');
   info.className = 'portfolio-video-info';
   const kicker = document.createElement('small');
-  kicker.textContent = videoData.kicker;
+  kicker.className = 'portfolio-video-kicker';
+  kicker.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="6" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const kickerText = document.createElement('span');
+  kickerText.textContent = videoData.kicker;
+  kicker.append(kickerText);
   const heading = document.createElement('h3');
   heading.textContent = videoData.title;
   const text = document.createElement('p');
